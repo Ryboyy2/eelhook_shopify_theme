@@ -320,30 +320,48 @@ const Home = () => {
         </section>
       )}
 
-      {/* How It Works */}
-      <section className="hh-container py-16">
-        <div className="hh-glass p-8">
-          <h2 className="text-3xl font-bold text-chrome mb-8 text-center">
-            Installs in Minutes
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+      {/* How It Works Section */}
+      <section id="how-it-works" className="hh-metallic-gradient">
+        <div className="hh-container py-16">
+          <h2 className="text-center mb-12">How HeelHook Works</h2>
+          
+          <div className="grid md:grid-cols-4 gap-8">
             {[
-              { step: "1", title: "Position", desc: "Place HeelHook on your motorcycle's footpeg or floorboard" },
-              { step: "2", title: "Secure", desc: "Tool-free installation with secure mounting system" },
-              { step: "3", title: "Ride", desc: "Experience immediate comfort and reduced fatigue" }
+              {
+                step: "1",
+                title: "Slide Your Foot Into Position",
+                image: "https://images.unsplash.com/photo-1607385543300-91ace173bf77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
+              },
+              {
+                step: "2", 
+                title: "Your Heel Naturally Locks Into the Support Cradle",
+                image: "https://images.unsplash.com/photo-1691995456307-053d6c227492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+              },
+              {
+                step: "3",
+                title: "Maintain Comfort & Control for Miles", 
+                image: "https://images.unsplash.com/photo-1750411613610-1e9bf7cd98a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
+              },
+              {
+                step: "4",
+                title: "Improves Stability at Highway Speeds",
+                image: "https://images.unsplash.com/photo-1567183128842-c04af276009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+              }
             ].map((item, index) => (
-              <div key={index} className="flex items-start space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent rounded-full flex items-center justify-center text-ink font-bold text-lg">
-                  {item.step}
+              <div key={index} className="text-center space-y-4">
+                <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke mb-4">
+                  <img
+                    src={item.image}
+                    alt={`Step ${item.step}`}
+                    className="w-full h-full object-cover opacity-90"
+                  />
                 </div>
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 text-chrome">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted text-sm">
-                    {item.desc}
-                  </p>
+                <div className="flex items-center justify-center w-12 h-12 bg-american-orange rounded-full mx-auto mb-3">
+                  <span className="text-gunmetal-black font-bold text-lg">{item.step}</span>
                 </div>
+                <h3 className="text-lg font-semibold text-white px-2">
+                  {item.title}
+                </h3>
               </div>
             ))}
           </div>
