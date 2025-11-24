@@ -447,7 +447,14 @@ const Home = () => {
                 meta: "V-Twin Owner"
               }
             ].map((review, index) => (
-              <div key={index} className="text-center space-y-4 bg-deep-asphalt-smoke/30 p-6 rounded-lg border border-matte-silver/10">
+              <div 
+                key={index} 
+                className="text-center space-y-4 bg-deep-asphalt-smoke/30 p-6 rounded-lg"
+                style={{
+                  border: '1px solid rgba(209, 209, 209, 0.08)',
+                  boxShadow: '0 8px 25px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.2)'
+                }}
+              >
                 <div className="text-2xl mb-4">⭐️⭐️⭐️⭐️⭐️</div>
                 <blockquote className="text-primary text-lg italic leading-relaxed">
                   "{review.quote}"
