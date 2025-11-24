@@ -129,53 +129,62 @@ p, .body-text {
   border-radius: 12px;
 }
 
-/* Buttons */
+/* Buttons - HeelHook Official Style */
 .hh-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.375rem;
-  border-radius: 40px;
-  font-weight: 700;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
   font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   text-decoration: none;
-  color: var(--ink);
-  border: 0;
+  color: var(--text-white);
+  border: 1.5px solid var(--matte-silver);
   cursor: pointer;
-  background: linear-gradient(90deg, #000 0%, var(--steel) 35%, var(--chrome) 50%, var(--steel) 65%, #000 100%);
-  background-size: 200% 100%;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
 .hh-btn:hover {
-  animation: hh-sweep 1.2s linear both;
+  border-color: var(--american-orange);
+  box-shadow: 
+    0 0 20px rgba(255, 106, 0, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.08);
   transform: translateY(-1px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
 .hh-btn:active {
   transform: translateY(0);
 }
 
+/* Secondary Button - Ghost Style */
+.hh-btn-ghost {
+  background: transparent;
+  color: var(--text-white);
+  border: 1px solid var(--matte-silver);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hh-btn-ghost:hover {
+  background: rgba(47, 50, 54, 0.3);
+  border-color: var(--matte-silver);
+  box-shadow: none;
+}
+
+/* Remove old animation */
 @keyframes hh-sweep {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
-}
-
-.hh-btn-outline {
-  background: transparent;
-  color: var(--chrome);
-  border: 2px solid var(--steel);
-  transition: all 0.3s ease;
-}
-
-.hh-btn-outline:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--chrome);
-  color: var(--text);
-  animation: none;
 }
 
 /* Chips and Badges */
