@@ -470,41 +470,87 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Why It Matters - Credibility Section */}
-      <section className="hh-container py-16">
-        <div className="hh-glass p-8">
-          <h2 className="text-center mb-12">Built for Real Riders. Backed by Real Engineering.</h2>
+      {/* SECTION E - Patent-Pending / American Made Strip */}
+      <section style={{ backgroundColor: '#1E1E1E' }} className="relative">
+        {/* Brushed metal texture */}
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: 'repeating-linear-gradient(90deg, transparent, rgba(209,209,209,0.1) 1px, transparent 2px)'
+        }}></div>
+        
+        <div className="hh-container py-16 relative z-10">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver mb-4">🛠</div>
+              <h3 className="text-xl font-semibold text-white mb-3">Patent-Pending Technology</h3>
+              <p className="text-primary text-sm leading-relaxed">
+                Innovation engineered to support, stabilize, and reduce fatigue.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver mb-4">🇺🇸</div>
+              <h3 className="text-xl font-semibold text-white mb-3">American Made</h3>
+              <p className="text-primary text-sm leading-relaxed">
+                Every HeelHook is built, assembled, and finished in the USA.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver mb-4">🏍</div>
+              <h3 className="text-xl font-semibold text-white mb-3">Built By Riders</h3>
+              <p className="text-primary text-sm leading-relaxed">
+                Designed from real on-road experience, not a lab sketch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F - Lifestyle Image Gallery */}
+      <section style={{ backgroundColor: '#101010' }}>
+        <div className="hh-container py-16">
+          <div className="text-center mb-12">
+            <h2 className="mb-4">Tested on Real Roads</h2>
+            <p className="text-xl text-primary">From local rides to long hauls, HeelHook is built for the miles ahead.</p>
+          </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle size={28} className="text-gunmetal-black" />
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                src: "https://images.unsplash.com/photo-1567183128842-c04af276009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85",
+                alt: "Rider cruising at sunset"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1691995456307-053d6c227492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85",
+                alt: "Close-up of boot on HeelHook"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1750411613610-1e9bf7cd98a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85",
+                alt: "Motorcycle on an open road"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1607385543300-91ace173bf77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85",
+                alt: "Group of riders at a bike event"
+              }
+            ].map((image, index) => (
+              <div key={index} className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke">
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  style={{ 
+                    filter: 'contrast(1.1) saturate(0.9)',
+                    borderRadius: '8px'
+                  }}
+                />
               </div>
-              <h3 className="text-xl font-semibold text-white">RIDER-DESIGNED</h3>
-              <p className="text-primary">
-                Created by an everyday motorcycle rider who wanted more comfort and control.
-              </p>
-            </div>
-            
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
-                <Award size={28} className="text-gunmetal-black" />
-              </div>
-              <h3 className="text-xl font-semibold text-white">PATENT-PENDING DESIGN</h3>
-              <p className="text-primary">
-                Engineered to support the heel, increase stability, and reduce fatigue.
-              </p>
-            </div>
-            
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
-                <div className="text-gunmetal-black font-bold text-lg">USA</div>
-              </div>
-              <h3 className="text-xl font-semibold text-white">AMERICAN MADE</h3>
-              <p className="text-primary">
-                Every HeelHook is designed, manufactured, and finished in the USA.
-              </p>
-            </div>
+            ))}
+          </div>
+          
+          <div className="text-center mt-12">
+            <p className="text-lg text-primary font-medium">
+              Tested on real roads, trusted by riders nationwide.
+            </p>
           </div>
         </div>
       </section>
