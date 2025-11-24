@@ -368,36 +368,102 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Partnership Badge */}
-      <section className="hh-container py-8">
-        <div className="text-center">
-          <div className="hh-chip hh-chip-accent inline-flex">
-            <span>🤝 Proud partner of </span>
-            <a href="https://motorcyclemaniausa.com" className="hh-link font-semibold">
-              Motorcycle Mania USA
-            </a>
+      {/* Why It Matters - Credibility Section */}
+      <section className="hh-container py-16">
+        <div className="hh-glass p-8">
+          <h2 className="text-center mb-12">Built for Real Riders. Backed by Real Engineering.</h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
+                <CheckCircle size={28} className="text-gunmetal-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white">RIDER-DESIGNED</h3>
+              <p className="text-primary">
+                Created by an everyday motorcycle rider who wanted more comfort and control.
+              </p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
+                <Award size={28} className="text-gunmetal-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white">PATENT-PENDING DESIGN</h3>
+              <p className="text-primary">
+                Engineered to support the heel, increase stability, and reduce fatigue.
+              </p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-american-orange rounded-full flex items-center justify-center mx-auto">
+                <div className="text-gunmetal-black font-bold text-lg">USA</div>
+              </div>
+              <h3 className="text-xl font-semibold text-white">AMERICAN MADE</h3>
+              <p className="text-primary">
+                Every HeelHook is designed, manufactured, and finished in the USA.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Veterans CTA */}
-      <section className="hh-container py-16">
-        <div className="hh-glass p-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
-            <div className="text-center lg:text-left">
-              <h2 className="text-2xl font-bold text-chrome mb-2">
-                Giving back to those who ride for us
-              </h2>
-              <p className="text-muted">
-                15% off for U.S. Veterans. A portion of proceeds donated to local veteran organizations.
-              </p>
-            </div>
+      {/* Reviews Section - Placeholder */}
+      <section className="hh-metallic-gradient">
+        <div className="hh-container py-16">
+          <h2 className="text-center mb-12">What Riders Are Saying</h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                rating: "⭐️⭐️⭐️⭐️⭐️",
+                text: "HeelHook feels like my foot is part of the bike now. Total game changer.",
+                author: "Mike R."
+              },
+              {
+                rating: "⭐️⭐️⭐️⭐️⭐️", 
+                text: "Never realized how much fatigue I had until it disappeared.",
+                author: "Sarah L."
+              },
+              {
+                rating: "⭐️⭐️⭐️⭐️⭐️",
+                text: "American made, rugged, and simple. Every bike should have this.",
+                author: "David K."
+              }
+            ].map((review, index) => (
+              <div key={index} className="hh-glass p-6 text-center">
+                <div className="text-2xl mb-4">{review.rating}</div>
+                <blockquote className="text-primary italic mb-4">
+                  "{review.text}"
+                </blockquote>
+                <cite className="text-subtle font-semibold">— {review.author}</cite>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="hh-metallic-gradient border-t border-industrial-steel">
+        <div className="hh-container py-16 text-center">
+          <h2 className="mb-6">Ready to Ride Locked In?</h2>
+          <p className="text-xl text-primary mb-8 max-w-2xl mx-auto">
+            Join thousands of riders who have discovered the HeelHook difference. Experience comfort like never before.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link
+              to="/products"
+              className="hh-btn text-lg px-8 py-4"
+              data-testid="final-cta-button"
+            >
+              Shop HeelHook
+            </Link>
             <Link
               to="/veterans"
-              className="hh-btn flex-shrink-0"
+              className="hh-btn-ghost"
               data-testid="veterans-cta-button"
             >
-              Verify & Redeem
+              🎖️ Veterans Save 15%
             </Link>
           </div>
         </div>
