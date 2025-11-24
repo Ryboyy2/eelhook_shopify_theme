@@ -159,8 +159,45 @@ const Home = () => {
               <p className="text-sm text-primary">Engineered to stabilize your heel and reduce fatigue.</p>
             </div>
             <div className="space-y-4">
-              <div className="text-matte-silver mb-4">
-                <Flag size={48} className="mx-auto" />
+              <div className="text-matte-silver mb-4 flex justify-center">
+                <svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor" className="mx-auto">
+                  {/* USA Flag in matte silver */}
+                  <rect width="48" height="32" fill="currentColor" opacity="0.9"/>
+                  <rect width="20" height="14" fill="currentColor" opacity="0.7"/>
+                  {/* Stripes */}
+                  <rect y="2" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="6" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="10" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="18" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="22" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="26" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  <rect y="30" width="48" height="2" fill="currentColor" opacity="0.6"/>
+                  {/* Stars represented as small rectangles */}
+                  <rect x="2" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="5" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="8" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="11" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="14" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="17" y="2" width="1" height="1" fill="currentColor"/>
+                  <rect x="2" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="5" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="8" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="11" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="14" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="17" y="5" width="1" height="1" fill="currentColor"/>
+                  <rect x="2" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="5" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="8" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="11" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="14" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="17" y="8" width="1" height="1" fill="currentColor"/>
+                  <rect x="2" y="11" width="1" height="1" fill="currentColor"/>
+                  <rect x="5" y="11" width="1" height="1" fill="currentColor"/>
+                  <rect x="8" y="11" width="1" height="1" fill="currentColor"/>
+                  <rect x="11" y="11" width="1" height="1" fill="currentColor"/>
+                  <rect x="14" y="11" width="1" height="1" fill="currentColor"/>
+                  <rect x="17" y="11" width="1" height="1" fill="currentColor"/>
+                </svg>
               </div>
               <h3 className="text-lg font-semibold text-white">100% American Made</h3>
               <p className="text-sm text-primary">Designed, manufactured, and finished in the United States.</p>
