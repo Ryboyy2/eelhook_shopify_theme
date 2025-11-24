@@ -119,19 +119,27 @@ const Home = () => {
 
             {/* Hero Image */}
             <div className="relative">
-              <div className="aspect-square rounded-xl overflow-hidden bg-deep-asphalt-smoke relative">
+              <div 
+                className="aspect-square overflow-hidden bg-deep-asphalt-smoke relative shadow-2xl"
+                style={{
+                  borderRadius: '24px',
+                  boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 106, 0, 0.1)'
+                }}
+              >
                 <img
                   src={heroSlides[currentSlide].image}
                   alt="Motorcycle with HeelHook installed on the foot peg"
                   className="w-full h-full object-cover"
                   style={{
-                    filter: 'contrast(1.1) brightness(1.1)'
+                    filter: 'contrast(1.2) brightness(1.1) saturate(1.1)'
                   }}
                 />
+                {/* Enhanced glow frame */}
+                <div className="absolute inset-0 rounded-3xl" style={{
+                  boxShadow: 'inset 0 0 40px rgba(255, 106, 0, 0.15)'
+                }}></div>
                 {/* Spotlight effect */}
-                <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-gunmetal-black opacity-30"></div>
-                {/* Rim light effect */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-american-orange/10 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-gunmetal-black opacity-20"></div>
               </div>
             </div>
           </div>
