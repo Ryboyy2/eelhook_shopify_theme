@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Shield, Wrench, Award, Star, CheckCircle } from 'lucide-react';
+import { ArrowRight, Shield, Wrench, Award, Star, CheckCircle, Flag } from 'lucide-react';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
