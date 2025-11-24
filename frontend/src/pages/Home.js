@@ -111,6 +111,7 @@ const Home = () => {
                 <button 
                   onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
                   className="hh-btn-ghost inline-flex items-center justify-center gap-2"
+                  style={{ borderRadius: '8px' }}
                 >
                   How It Works
                 </button>
