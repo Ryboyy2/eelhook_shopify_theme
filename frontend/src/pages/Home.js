@@ -76,20 +76,30 @@ const Home = () => {
 
   return (
     <div className="min-h-screen" data-testid="home-page">
-      {/* Hero Section */}
+      {/* SECTION A - Enhanced HERO */}
       <section className="relative hh-metallic-gradient">
         <div className="hh-container py-16 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Content */}
-            <div className="space-y-8 animate-fade-in-up">
-              <h1 className="display-font leading-none">
-                Ride Locked In.
-              </h1>
-              <p className="text-xl lg:text-2xl text-primary leading-relaxed">
-                More comfort. More control. More stability on every ride.
-              </p>
+            <div className="space-y-6 animate-fade-in-up">
+              <div className="text-sm text-matte-silver uppercase tracking-wider font-semibold">
+                PATENT-PENDING • AMERICAN MADE
+              </div>
               
-              <div className="flex flex-col sm:flex-row gap-4">
+              <h1 className="display-font leading-none">
+                {heroSlides[currentSlide].title}
+              </h1>
+              
+              <div className="space-y-4">
+                <p className="text-xl lg:text-2xl leading-relaxed" style={{ color: 'rgba(255,255,255,0.80)', lineHeight: '1.5' }}>
+                  {heroSlides[currentSlide].subtitle}
+                </p>
+                <p className="text-lg text-primary leading-relaxed">
+                  {heroSlides[currentSlide].body}
+                </p>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Link
                   to="/products"
                   className="hh-btn inline-flex items-center justify-center gap-2"
@@ -112,7 +122,7 @@ const Home = () => {
               <div className="aspect-square rounded-xl overflow-hidden bg-deep-asphalt-smoke relative">
                 <img
                   src={heroSlides[currentSlide].image}
-                  alt="HeelHook on Motorcycle"
+                  alt="Motorcycle with HeelHook installed on the foot peg"
                   className="w-full h-full object-cover"
                   style={{
                     filter: 'contrast(1.1) brightness(1.1)'
@@ -122,19 +132,6 @@ const Home = () => {
                 <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-gunmetal-black opacity-30"></div>
                 {/* Rim light effect */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-american-orange/10 to-transparent"></div>
-              </div>
-              
-              {/* Slide Indicators */}
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                {heroSlides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentSlide(idx)}
-                    className={`w-3 h-3 rounded-full transition-all ${
-                      idx === currentSlide ? 'bg-matte-silver' : 'bg-steel-blue-tint hover:bg-matte-silver'
-                    }`}
-                  />
-                ))}
               </div>
             </div>
           </div>
