@@ -354,50 +354,118 @@ const Home = () => {
         </section>
       )}
 
-      {/* How It Works Section */}
+      {/* SECTION C - How It Works */}
       <section id="how-it-works" className="hh-metallic-gradient">
         <div className="hh-container py-16">
           <h2 className="text-center mb-12">How HeelHook Works</h2>
           
-          <div className="grid md:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
             {[
               {
                 step: "1",
-                title: "Slide Your Foot Into Position",
+                title: "Slide Your Foot In",
+                body: "Your heel naturally drops into the cradle as you take your riding position.",
                 image: "https://images.unsplash.com/photo-1607385543300-91ace173bf77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
               },
               {
                 step: "2", 
-                title: "Your Heel Naturally Locks Into the Support Cradle",
+                title: "HeelHook Locks Your Heel",
+                body: "The ergonomic design stabilizes your heel and minimizes micro-movements.",
                 image: "https://images.unsplash.com/photo-1691995456307-053d6c227492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
               },
               {
                 step: "3",
-                title: "Maintain Comfort & Control for Miles", 
+                title: "Ride Longer With Less Fatigue",
+                body: "Your foot stays where it should be, so you can focus on the road, not your pegs.",
                 image: "https://images.unsplash.com/photo-1750411613610-1e9bf7cd98a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
-              },
-              {
-                step: "4",
-                title: "Improves Stability at Highway Speeds",
-                image: "https://images.unsplash.com/photo-1567183128842-c04af276009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
               }
             ].map((item, index) => (
-              <div key={index} className="text-center space-y-4">
-                <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke mb-4">
+              <div key={index} className="text-center space-y-6">
+                <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke">
                   <img
                     src={item.image}
                     alt={`Step ${item.step}`}
                     className="w-full h-full object-cover opacity-90"
                   />
                 </div>
-                <div className="flex items-center justify-center w-12 h-12 bg-american-orange rounded-full mx-auto mb-3">
+                
+                <div className="flex items-center justify-center w-12 h-12 bg-american-orange rounded-full mx-auto">
                   <span className="text-gunmetal-black font-bold text-lg">{item.step}</span>
                 </div>
-                <h3 className="text-lg font-semibold text-white px-2">
-                  {item.title}
-                </h3>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-primary leading-relaxed px-2">
+                    {item.body}
+                  </p>
+                </div>
+                
+                {/* Divider line except for last item */}
+                {index < 2 && (
+                  <div className="hidden md:block absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 w-px h-24 bg-matte-silver opacity-20"></div>
+                )}
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION D - The HeelHook Story */}
+      <section style={{ backgroundColor: '#181818' }} className="relative">
+        {/* Light metallic texture overlay */}
+        <div className="absolute inset-0 opacity-15" style={{
+          backgroundImage: 'radial-gradient(circle at 30% 70%, rgba(209,209,209,0.1) 0%, transparent 50%)'
+        }}></div>
+        
+        <div className="hh-container py-16 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Image Left */}
+            <div className="relative">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-deep-asphalt-smoke">
+                <img
+                  src="https://images.unsplash.com/photo-1567183128842-c04af276009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+                  alt="Rider standing next to motorcycle at sunset"
+                  className="w-full h-full object-cover"
+                  style={{ filter: 'sepia(10%) contrast(1.1)' }}
+                />
+              </div>
+            </div>
+
+            {/* Content Right */}
+            <div className="space-y-6">
+              <div className="flex items-center space-x-2 mb-4">
+                <span className="text-lg">🇺🇸</span>
+                <h2>Created by a Rider Who Wanted More</h2>
+              </div>
+              
+              <div className="space-y-4 text-primary leading-relaxed">
+                <p>
+                  HeelHook was founded by an everyday motorcycle rider who kept losing foot position on long rides. 
+                  After thousands of miles of discomfort, shifting foot placement, and fatigue, he designed a simple, 
+                  rugged solution that actually works.
+                </p>
+                
+                <div className="space-y-2 pt-4">
+                  <p className="font-semibold text-white">American owned. American made.</p>
+                  <p className="font-semibold text-white">Patent-pending technology.</p>
+                  <p className="font-semibold text-white">Tested on real roads — by real riders.</p>
+                </div>
+              </div>
+              
+              <div className="flex flex-wrap gap-3 pt-4">
+                <div className="px-3 py-1 bg-american-orange/20 border border-american-orange/30 rounded text-sm text-white">
+                  Patent-Pending Design
+                </div>
+                <div className="px-3 py-1 bg-american-orange/20 border border-american-orange/30 rounded text-sm text-white">
+                  American Owned & American Made
+                </div>
+                <div className="px-3 py-1 bg-american-orange/20 border border-american-orange/30 rounded text-sm text-white">
+                  Built by Everyday Riders
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
