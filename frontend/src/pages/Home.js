@@ -596,15 +596,33 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="hh-metallic-gradient border-t border-industrial-steel">
-        <div className="hh-container py-16 text-center">
+      {/* SECTION H - Final CTA Section */}
+      <section id="shop-heelhook" className="relative" style={{ backgroundColor: '#141414' }}>
+        {/* Brushed steel texture */}
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: 'repeating-linear-gradient(45deg, transparent, rgba(209,209,209,0.05) 1px, transparent 2px)'
+        }}></div>
+        
+        {/* Orange edge glow */}
+        <div className="absolute inset-0" style={{
+          background: `
+            linear-gradient(90deg, rgba(255,106,0,0.15) 0%, transparent 20%, transparent 80%, rgba(255,106,0,0.15) 100%),
+            linear-gradient(0deg, rgba(255,106,0,0.08) 0%, transparent 30%)
+          `
+        }}></div>
+        
+        {/* Light smoke overlay */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.3) 100%)'
+        }}></div>
+        
+        <div className="hh-container py-20 text-center relative z-10">
           <h2 className="mb-6">Ready to Ride Locked In?</h2>
-          <p className="text-xl text-primary mb-8 max-w-2xl mx-auto">
-            Join thousands of riders who have discovered the HeelHook difference. Experience comfort like never before.
+          <p className="text-xl text-primary mb-8 max-w-lg mx-auto leading-relaxed">
+            More comfort. More control. More road.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Link
               to="/products"
               className="hh-btn text-lg px-8 py-4"
@@ -612,13 +630,12 @@ const Home = () => {
             >
               Shop HeelHook
             </Link>
-            <Link
-              to="/veterans"
-              className="hh-btn-ghost"
-              data-testid="veterans-cta-button"
+            <button 
+              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+              className="hh-btn-ghost text-lg px-8 py-4"
             >
-              🎖️ Veterans Save 15%
-            </Link>
+              See How It Works
+            </button>
           </div>
         </div>
       </section>
