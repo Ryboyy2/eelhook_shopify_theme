@@ -204,63 +204,7 @@ const Home = () => {
 
       {/* Removed - replaced with new sections per brand guidelines */}
 
-      {/* Product Showcase */}
-      {!loading && products.length > 0 && (
-        <section className="hh-container py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-chrome mb-4">
-              Our Products
-            </h2>
-            <p className="text-xl text-muted max-w-2xl mx-auto">
-              Choose from our premium Chrome and Black Chrome finishes
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {products[0]?.variants.map((variant, index) => (
-              <div key={variant.id} className="hh-card animate-fade-in">
-                <div className="media aspect-square">
-                  <img
-                    src={variant.image_url}
-                    alt={`HeelHook ${variant.name}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-semibold mb-2 text-chrome">
-                    HeelHook {variant.name}
-                  </h3>
-                  <div className="text-3xl font-bold mb-4 text-accent">
-                    ${variant.price}
-                  </div>
-                  
-                  <div className="space-y-3 mb-6">
-                    {features.slice(0, 4).map((feature, idx) => (
-                      <div key={idx} className="flex items-center text-sm text-muted">
-                        <CheckCircle size={16} className="text-accent mr-2 flex-shrink-0" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    to={`/products/${products[0].id}`}
-                    className="hh-btn w-full justify-center"
-                    data-testid={`view-product-${variant.name.toLowerCase().replace(' ', '-')}`}
-                  >
-                    View Details
-                  </Link>
-
-                  <div className="hh-madeusa mt-4">
-                    <span className="dot"></span>
-                    <span>Made in USA</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Product showcase moved to dedicated Products page */}
 
       {/* SECTION C - How It Works */}
       <section id="how-it-works" className="hh-metallic-gradient">
