@@ -220,7 +220,11 @@ const Home = () => {
           
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center space-y-4">
-              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <div className="flex justify-center mb-4">
+                <div className="w-16 h-16 rounded-full border-2 border-matte-silver flex items-center justify-center">
+                  <CheckCircle size={28} className="text-matte-silver" />
+                </div>
+              </div>
               <h3 className="text-lg font-semibold text-white mb-3">Reduce Foot Fatigue</h3>
               <p className="text-sm text-primary leading-relaxed">
                 Keeps your heel supported so your foot doesn't drift or hover on long rides.
@@ -228,7 +232,11 @@ const Home = () => {
             </div>
             
             <div className="text-center space-y-4">
-              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <div className="flex justify-center mb-4">
+                <div className="w-16 h-16 rounded-full border-2 border-matte-silver flex items-center justify-center">
+                  <CheckCircle size={28} className="text-matte-silver" />
+                </div>
+              </div>
               <h3 className="text-lg font-semibold text-white mb-3">More Stability at Speed</h3>
               <p className="text-sm text-primary leading-relaxed">
                 Consistent foot placement translates into more control at highway speeds.
@@ -236,7 +244,11 @@ const Home = () => {
             </div>
             
             <div className="text-center space-y-4">
-              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <div className="flex justify-center mb-4">
+                <div className="w-16 h-16 rounded-full border-2 border-matte-silver flex items-center justify-center">
+                  <CheckCircle size={28} className="text-matte-silver" />
+                </div>
+              </div>
               <h3 className="text-lg font-semibold text-white mb-3">Natural Riding Position</h3>
               <p className="text-sm text-primary leading-relaxed">
                 Ergonomic cradle that supports a comfortable, neutral foot position.
@@ -244,7 +256,11 @@ const Home = () => {
             </div>
             
             <div className="text-center space-y-4">
-              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <div className="flex justify-center mb-4">
+                <div className="w-16 h-16 rounded-full border-2 border-matte-silver flex items-center justify-center">
+                  <CheckCircle size={28} className="text-matte-silver" />
+                </div>
+              </div>
               <h3 className="text-lg font-semibold text-white mb-3">Rugged & Simple</h3>
               <p className="text-sm text-primary leading-relaxed">
                 No electronics. No maintenance. Just a strong, road-ready design.
