@@ -84,57 +84,51 @@ const Home = () => {
   return (
     <div className="min-h-screen" data-testid="home-page">
       {/* Hero Section */}
-      <section className="relative hh-container py-8">
-        <div className="hh-glass rounded-2xl overflow-hidden">
-          <div className="grid lg:grid-cols-2 gap-8 p-8">
+      <section className="relative hh-metallic-gradient">
+        <div className="hh-container py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Content */}
-            <div className="flex flex-col justify-center space-y-6 animate-fade-in-up">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                {heroSlides[currentSlide].title.split('\\n').map((line, idx) => (
-                  <div key={idx} className={idx === 0 ? 'text-chrome' : 'text-gradient'}>
-                    {line}
-                  </div>
-                ))}
+            <div className="space-y-8 animate-fade-in-up">
+              <h1 className="display-font leading-none">
+                Ride Locked In.
               </h1>
-              <p className="text-xl text-muted leading-relaxed max-w-lg">
-                {heroSlides[currentSlide].subtitle}
+              <p className="text-xl lg:text-2xl text-primary leading-relaxed">
+                More comfort. More control. More stability on every ride.
               </p>
               
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  to={heroSlides[currentSlide].link}
-                  className="hh-btn inline-flex items-center gap-2"
+                  to="/products"
+                  className="hh-btn inline-flex items-center justify-center gap-2"
                   data-testid="hero-cta-button"
                 >
-                  {heroSlides[currentSlide].cta}
+                  Shop HeelHook
                   <ArrowRight size={18} />
                 </Link>
-                <Link to="/veterans" className="hh-btn-outline inline-flex items-center gap-2">
-                  Veterans Discount
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <div className="hh-chip hh-chip-success">
-                  🇺🇸 Made in USA
-                </div>
-                <Link to="/veterans" className="hh-chip hh-chip-accent hh-link">
-                  🎖️ 15% Veterans Discount
-                </Link>
-                <Link to="/groups" className="hh-chip hh-link">
-                  🏍️ Group Discounts Available
-                </Link>
+                <button 
+                  onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hh-btn-ghost inline-flex items-center justify-center gap-2"
+                >
+                  How It Works
+                </button>
               </div>
             </div>
 
             {/* Hero Image */}
             <div className="relative">
-              <div className="aspect-square lg:aspect-auto lg:h-96 rounded-xl overflow-hidden bg-ink">
+              <div className="aspect-square rounded-xl overflow-hidden bg-deep-asphalt-smoke relative">
                 <img
                   src={heroSlides[currentSlide].image}
-                  alt="HeelHook Product"
+                  alt="HeelHook on Motorcycle"
                   className="w-full h-full object-cover"
+                  style={{
+                    filter: 'contrast(1.1) brightness(1.1)'
+                  }}
                 />
+                {/* Spotlight effect */}
+                <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-gunmetal-black opacity-30"></div>
+                {/* Rim light effect */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-american-orange/10 to-transparent"></div>
               </div>
               
               {/* Slide Indicators */}
@@ -144,11 +138,31 @@ const Home = () => {
                     key={idx}
                     onClick={() => setCurrentSlide(idx)}
                     className={`w-3 h-3 rounded-full transition-all ${
-                      idx === currentSlide ? 'bg-chrome' : 'bg-steel hover:bg-silver'
+                      idx === currentSlide ? 'bg-matte-silver' : 'bg-steel-blue-tint hover:bg-matte-silver'
                     }`}
                   />
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Icons Section */}
+      <section className="hh-panel">
+        <div className="hh-container py-12">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver">🔧</div>
+              <h3 className="text-lg font-semibold text-white">Patent-Pending Technology</h3>
+            </div>
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver">🇺🇸</div>
+              <h3 className="text-lg font-semibold text-white">100% American Made</h3>
+            </div>
+            <div className="space-y-4">
+              <div className="text-4xl text-matte-silver">🏍️</div>
+              <h3 className="text-lg font-semibold text-white">Built By Riders, For Riders</h3>
             </div>
           </div>
         </div>
