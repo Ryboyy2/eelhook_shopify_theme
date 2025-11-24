@@ -168,7 +168,7 @@ const Home = () => {
       </section>
 
       {/* SECTION B - Expanded Benefits */}
-      <section style={{ backgroundColor: '#1E1E1E' }}>
+      <section style={{ backgroundColor: '#1E1E1E' }} className="border-t border-matte-silver border-opacity-10">
         <div className="hh-container py-16">
           <h2 className="text-center mb-12">Why Riders Choose HeelHook</h2>
           
