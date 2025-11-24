@@ -22,9 +22,22 @@ const Header = () => {
   const NavLink = ({ to, children, className = "" }) => (
     <Link
       to={to}
-      className={`hh-link transition-colors duration-200 ${
+      className={`hh-link transition-all duration-200 relative ${
         isActive(to) ? 'text-chrome' : 'text-silver hover:text-chrome'
       } ${className}`}
+      style={{
+        borderBottom: isActive(to) ? '1px solid #E6E6E6' : 'none'
+      }}
+      onMouseEnter={(e) => {
+        if (!isActive(to)) {
+          e.target.style.borderBottom = '1px solid rgba(230, 230, 230, 0.5)';
+        }
+      }}
+      onMouseLeave={(e) => {
+        if (!isActive(to)) {
+          e.target.style.borderBottom = 'none';
+        }
+      }}
     >
       {children}
     </Link>
