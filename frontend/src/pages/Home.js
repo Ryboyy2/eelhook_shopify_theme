@@ -15,18 +15,11 @@ const Home = () => {
     {
       type: 'image',
       image: 'https://images.unsplash.com/photo-1607385543300-91ace173bf77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85',
-      title: 'Ride Longer.\\nRide Stronger.',
-      subtitle: 'Premium motorcycle heel support engineered for the long haul.',
+      title: 'Ride Locked In.',
+      subtitle: 'American-Made Motorcycle Comfort — Reinvented.',
+      body: 'Built by everyday riders who were tired of losing foot position during long rides.',
       cta: 'Shop HeelHook',
       link: '/products'
-    },
-    {
-      type: 'image',
-      image: 'https://images.unsplash.com/photo-1750411613610-1e9bf7cd98a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85',
-      title: 'Made for\\nEvery Journey',
-      subtitle: 'From weekend rides to cross-country adventures.',
-      cta: 'Learn More',
-      link: '/about'
     }
   ];
 
