@@ -451,3 +451,21 @@ p, .body-text {
 .border-steel { border-color: var(--steel); }
 .border-silver { border-color: var(--silver); }
 .border-chrome { border-color: var(--chrome); }
+.border-industrial-steel { border-color: var(--industrial-steel); }
+
+/* Text Color Classes - Updated */
+.text-primary { color: var(--text-primary); }
+.text-subtle { color: var(--text-subtle); }
+.text-white { color: var(--text-white); }
+.text-matte-silver { color: var(--matte-silver); }
+
+/* Background Utility Classes */
+.bg-gunmetal-black { background-color: var(--gunmetal-black); }
+.bg-industrial-steel { background-color: var(--industrial-steel); }
+.bg-deep-asphalt-smoke { background-color: var(--deep-asphalt-smoke); }
+.bg-american-orange { background-color: var(--american-orange); }
+
+/* Gradient Utilities */
+.bg-gradient-radial {
+  background: radial-gradient(circle, transparent 0%, var(--gunmetal-black) 70%);
+}
