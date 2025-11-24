@@ -469,11 +469,12 @@ const Home = () => {
           backgroundImage: 'repeating-linear-gradient(45deg, transparent, rgba(209,209,209,0.05) 1px, transparent 2px)'
         }}></div>
         
-        {/* Orange edge glow */}
+        {/* Enhanced orange edge glow */}
         <div className="absolute inset-0" style={{
           background: `
-            linear-gradient(90deg, rgba(255,106,0,0.15) 0%, transparent 20%, transparent 80%, rgba(255,106,0,0.15) 100%),
-            linear-gradient(0deg, rgba(255,106,0,0.08) 0%, transparent 30%)
+            linear-gradient(90deg, rgba(255,106,0,0.25) 0%, transparent 15%, transparent 85%, rgba(255,106,0,0.25) 100%),
+            linear-gradient(0deg, rgba(255,106,0,0.15) 0%, transparent 25%),
+            linear-gradient(180deg, rgba(255,106,0,0.10) 0%, transparent 25%)
           `
         }}></div>
         
