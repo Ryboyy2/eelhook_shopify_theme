@@ -138,21 +138,65 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Trust Icons Section */}
+      {/* Quick Icons Section */}
       <section className="hh-panel">
         <div className="hh-container py-12">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="space-y-4">
               <div className="text-4xl text-matte-silver">🔧</div>
               <h3 className="text-lg font-semibold text-white">Patent-Pending Technology</h3>
+              <p className="text-sm text-primary">Engineered to stabilize your heel and reduce fatigue.</p>
             </div>
             <div className="space-y-4">
               <div className="text-4xl text-matte-silver">🇺🇸</div>
               <h3 className="text-lg font-semibold text-white">100% American Made</h3>
+              <p className="text-sm text-primary">Designed, manufactured, and finished in the United States.</p>
             </div>
             <div className="space-y-4">
               <div className="text-4xl text-matte-silver">🏍️</div>
               <h3 className="text-lg font-semibold text-white">Built By Riders, For Riders</h3>
+              <p className="text-sm text-primary">Created from real on-road frustration and thousands of miles.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION B - Expanded Benefits */}
+      <section style={{ backgroundColor: '#1E1E1E' }}>
+        <div className="hh-container py-16">
+          <h2 className="text-center mb-12">Why Riders Choose HeelHook</h2>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="text-center space-y-4">
+              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Reduce Foot Fatigue</h3>
+              <p className="text-sm text-primary leading-relaxed">
+                Keeps your heel supported so your foot doesn't drift or hover on long rides.
+              </p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <h3 className="text-lg font-semibold text-white mb-3">More Stability at Speed</h3>
+              <p className="text-sm text-primary leading-relaxed">
+                Consistent foot placement translates into more control at highway speeds.
+              </p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Natural Riding Position</h3>
+              <p className="text-sm text-primary leading-relaxed">
+                Ergonomic cradle that supports a comfortable, neutral foot position.
+              </p>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <div className="text-3xl text-matte-silver mb-4">✔</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Rugged & Simple</h3>
+              <p className="text-sm text-primary leading-relaxed">
+                No electronics. No maintenance. Just a strong, road-ready design.
+              </p>
             </div>
           </div>
         </div>
