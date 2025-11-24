@@ -199,6 +199,7 @@ p, .body-text {
   border: 1px solid var(--matte-silver);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  border-radius: 8px;
 }
 
 .hh-btn-ghost:hover {
