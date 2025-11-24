@@ -482,7 +482,7 @@ const Home = () => {
           background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.3) 100%)'
         }}></div>
         
-        <div className="hh-container py-20 text-center relative z-10">
+        <div className="hh-container py-24 text-center relative z-10">
           <h2 className="mb-6">Ready to Ride Locked In?</h2>
           <p className="text-xl text-primary mb-8 max-w-lg mx-auto leading-relaxed">
             More comfort. More control. More road.
@@ -491,8 +491,11 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Link
               to="/products"
-              className="hh-btn text-lg px-8 py-4"
+              className="hh-btn text-xl px-12 py-5"
               data-testid="final-cta-button"
+              style={{
+                boxShadow: '0 0 40px rgba(255, 106, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4)'
+              }}
             >
               Shop HeelHook
             </Link>
