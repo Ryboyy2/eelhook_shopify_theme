@@ -346,7 +346,9 @@ const Home = () => {
         <div className="hh-container py-16 relative z-10">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver mb-4">🛠</div>
+              <div className="text-matte-silver mb-4">
+                <Wrench size={56} className="mx-auto" />
+              </div>
               <h3 className="text-xl font-semibold text-white mb-3">Patent-Pending Technology</h3>
               <p className="text-primary text-sm leading-relaxed">
                 Innovation engineered to support, stabilize, and reduce fatigue.
@@ -354,7 +356,9 @@ const Home = () => {
             </div>
             
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver mb-4">🇺🇸</div>
+              <div className="text-matte-silver mb-4">
+                <Flag size={56} className="mx-auto" />
+              </div>
               <h3 className="text-xl font-semibold text-white mb-3">American Made</h3>
               <p className="text-primary text-sm leading-relaxed">
                 Every HeelHook is built, assembled, and finished in the USA.
@@ -362,7 +366,9 @@ const Home = () => {
             </div>
             
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver mb-4">🏍</div>
+              <div className="text-matte-silver mb-4">
+                <Shield size={56} className="mx-auto" />
+              </div>
               <h3 className="text-xl font-semibold text-white mb-3">Built By Riders</h3>
               <p className="text-primary text-sm leading-relaxed">
                 Designed from real on-road experience, not a lab sketch.
