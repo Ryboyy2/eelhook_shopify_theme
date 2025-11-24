@@ -1,20 +1,35 @@
-/* HeelHook Brand Stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap');
+/* HeelHook Brand Stylesheet - Official 2025 Style Guide */
+@import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-/* CSS Variables - HeelHook Brand Colors */
+/* CSS Variables - HeelHook Official Brand Colors */
 :root {
-  --ink: #0A0A0A;
-  --graphite: #131416;
-  --charcoal: #191B1E;
-  --gunmetal: #2A2D31;
-  --steel: #6C7078;
-  --silver: #BFC3C7;
-  --chrome: #E6E6E6;
-  --blue: #1F2F4A;
-  --blue-600: #17212F;
-  --text: #F5F5F5;
-  --muted: #D1D5DB;
-  --accent: #4A90E2;
+  /* Primary Colors */
+  --gunmetal-black: #1A1A1A;
+  --industrial-steel: #2F3236;
+  --matte-silver: #D1D1D1;
+  --ride-white: rgba(255,255,255,0.85);
+  --deep-asphalt-smoke: #242424;
+  
+  /* Accent Colors */
+  --american-orange: #FF6A00;
+  --steel-blue-tint: #708090;
+  
+  /* Text Colors */
+  --text-white: #FFFFFF;
+  --text-primary: rgba(255,255,255,0.85);
+  --text-subtle: rgba(255,255,255,0.60);
+  
+  /* Legacy aliases for compatibility */
+  --ink: #1A1A1A;
+  --graphite: #2F3236;
+  --charcoal: #242424;
+  --gunmetal: #2F3236;
+  --steel: #708090;
+  --silver: #D1D1D1;
+  --chrome: #D1D1D1;
+  --text: rgba(255,255,255,0.85);
+  --muted: rgba(255,255,255,0.60);
+  --accent: #FF6A00;
 }
 
 /* Global Styles */
