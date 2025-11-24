@@ -168,22 +168,97 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="hh-container py-16">
-        <div className="hh-grid hh-grid-3">
-          {benefits.map((benefit, index) => (
-            <div key={index} className="hh-glass p-6 text-center animate-fade-in">
-              <div className="text-accent mb-4 flex justify-center">
-                {benefit.icon}
+      {/* The Problem Section */}
+      <section className="hh-metallic-gradient">
+        <div className="hh-container py-16">
+          <div className="text-center mb-12">
+            <h2 className="mb-6">Your Foot Drifts. Fatigue Sets In. Control Drops.</h2>
+            <p className="text-xl text-primary max-w-3xl mx-auto">
+              Motorcycle pegs weren't designed to hold your foot in place — especially at high speeds or long-distance rides.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center space-y-4">
+              <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke">
+                <img
+                  src="https://images.unsplash.com/photo-1607385543300-91ace173bf77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
+                  alt="Rider struggling with foot position"
+                  className="w-full h-full object-cover opacity-80"
+                />
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-chrome">
-                {benefit.title}
-              </h3>
-              <p className="text-muted">
-                {benefit.description}
-              </p>
+              <p className="text-subtle">Rider struggling to keep foot centered</p>
             </div>
-          ))}
+            <div className="text-center space-y-4">
+              <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke">
+                <img
+                  src="https://images.unsplash.com/photo-1750411613610-1e9bf7cd98a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwaGVlbCUyMHN1cHBvcnR8ZW58MHx8fHwxNzYwMjE4NTY5fDA&ixlib=rb-4.1.0&q=85"
+                  alt="Foot sliding off peg"
+                  className="w-full h-full object-cover opacity-80"
+                />
+              </div>
+              <p className="text-subtle">Foot sliding off the peg</p>
+            </div>
+            <div className="text-center space-y-4">
+              <div className="aspect-square rounded-lg overflow-hidden bg-deep-asphalt-smoke">
+                <img
+                  src="https://images.unsplash.com/photo-1567183128842-c04af276009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+                  alt="Fatigue and discomfort"
+                  className="w-full h-full object-cover opacity-80"
+                />
+              </div>
+              <p className="text-subtle">Fatigue and discomfort on long rides</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Solution Section */}
+      <section className="hh-container py-16">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Product Close-Up */}
+          <div className="relative">
+            <div className="aspect-square rounded-xl overflow-hidden bg-deep-asphalt-smoke relative">
+              <img
+                src="https://images.unsplash.com/photo-1704747178164-683814546c73?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+                alt="HeelHook Close-up"
+                className="w-full h-full object-cover"
+              />
+              {/* Center spotlight */}
+              <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-gunmetal-black opacity-20"></div>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="space-y-6">
+            <h2>Meet HeelHook — Your New Riding Advantage</h2>
+            <p className="text-lg text-primary leading-relaxed">
+              HeelHook locks your foot into a natural riding position, reducing fatigue and giving you better stability on the road.
+            </p>
+            <p className="text-primary">
+              No tools. No electronics. Just rugged, American-made engineering that works.
+            </p>
+            
+            <ul className="space-y-3">
+              {[
+                "Locks your heel in place for consistent foot control",
+                "Reduces fatigue on long rides", 
+                "Increases stability during acceleration and highway speeds",
+                "Fits any boot",
+                "Simple slide-on design"
+              ].map((feature, index) => (
+                <li key={index} className="flex items-start space-x-3">
+                  <CheckCircle size={20} className="text-american-orange mt-0.5 flex-shrink-0" />
+                  <span className="text-primary">{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Link to="/products" className="hh-btn inline-flex items-center gap-2">
+              Shop Now
+              <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
       </section>
 
