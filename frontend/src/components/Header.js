@@ -31,7 +31,11 @@ const Header = () => {
   );
 
   return (
-    <header className="sticky top-0 z-50 hh-glass-subtle border-b border-gunmetal">
+    <header className="sticky top-0 z-50 border-b border-gunmetal" style={{
+      background: 'rgba(0,0,0,0.35)',
+      backdropFilter: 'blur(4px)',
+      WebkitBackdropFilter: 'blur(4px)'
+    }}>
       <div className="hh-container">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
