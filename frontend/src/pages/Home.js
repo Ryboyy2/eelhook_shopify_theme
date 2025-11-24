@@ -555,35 +555,41 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Reviews Section - Placeholder */}
-      <section className="hh-metallic-gradient">
+      {/* SECTION G - Reviews / Social Proof */}
+      <section style={{ backgroundColor: '#181818' }}>
         <div className="hh-container py-16">
           <h2 className="text-center mb-12">What Riders Are Saying</h2>
           
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                rating: "⭐️⭐️⭐️⭐️⭐️",
-                text: "HeelHook feels like my foot is part of the bike now. Total game changer.",
-                author: "Mike R."
+                rating: 5,
+                quote: "HeelHook made my bike feel more stable. My foot stays exactly where I want it.",
+                author: "Mark T.",
+                meta: "Cruiser Rider"
               },
               {
-                rating: "⭐️⭐️⭐️⭐️⭐️", 
-                text: "Never realized how much fatigue I had until it disappeared.",
-                author: "Sarah L."
+                rating: 5,
+                quote: "Instant comfort difference. Never realized how much fatigue I had until it disappeared.",
+                author: "Jess R.",
+                meta: "Touring Rider"
               },
               {
-                rating: "⭐️⭐️⭐️⭐️⭐️",
-                text: "American made, rugged, and simple. Every bike should have this.",
-                author: "David K."
+                rating: 5,
+                quote: "This should come stock on every cruiser. American made and rock solid.",
+                author: "Dave L.",
+                meta: "V-Twin Owner"
               }
             ].map((review, index) => (
-              <div key={index} className="hh-glass p-6 text-center">
-                <div className="text-2xl mb-4">{review.rating}</div>
-                <blockquote className="text-primary italic mb-4">
-                  "{review.text}"
+              <div key={index} className="text-center space-y-4 bg-deep-asphalt-smoke/30 p-6 rounded-lg border border-matte-silver/10">
+                <div className="text-2xl mb-4">⭐️⭐️⭐️⭐️⭐️</div>
+                <blockquote className="text-primary text-lg italic leading-relaxed">
+                  "{review.quote}"
                 </blockquote>
-                <cite className="text-subtle font-semibold">— {review.author}</cite>
+                <div className="pt-4 border-t border-matte-silver/20">
+                  <cite className="text-white font-semibold not-italic">— {review.author}</cite>
+                  <p className="text-subtle text-sm mt-1">{review.meta}</p>
+                </div>
               </div>
             ))}
           </div>
