@@ -143,18 +143,24 @@ const Home = () => {
         <div className="hh-container py-12">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver">🔧</div>
+              <div className="text-matte-silver mb-4">
+                <Wrench size={48} className="mx-auto" />
+              </div>
               <h3 className="text-lg font-semibold text-white">Patent-Pending Technology</h3>
               <p className="text-sm text-primary">Engineered to stabilize your heel and reduce fatigue.</p>
             </div>
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver">🇺🇸</div>
+              <div className="text-matte-silver mb-4">
+                <Flag size={48} className="mx-auto" />
+              </div>
               <h3 className="text-lg font-semibold text-white">100% American Made</h3>
               <p className="text-sm text-primary">Designed, manufactured, and finished in the United States.</p>
             </div>
             <div className="space-y-4">
-              <div className="text-4xl text-matte-silver">🏍️</div>
-              <h3 className="text-lg font-semibold text-white">Built By Riders, For Riders</h3>
+              <div className="text-matte-silver mb-4">
+                <Shield size={48} className="mx-auto" />
+              </div>
+              <h3 className="text-lg font-semibold text-white">Built By Riders — For Riders</h3>
               <p className="text-sm text-primary">Created from real on-road frustration and thousands of miles.</p>
             </div>
           </div>
