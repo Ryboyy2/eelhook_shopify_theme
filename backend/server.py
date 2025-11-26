@@ -153,6 +153,30 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         raise HTTPException(status_code=404, detail="User not found")
     return User(**user)
 
+# Shopify Integration
+import shopify
+from datetime import timedelta
+
+# Shopify configuration
+SHOPIFY_API_KEY = os.environ.get("SHOPIFY_API_KEY")
+SHOPIFY_SECRET_KEY = os.environ.get("SHOPIFY_SECRET_KEY") 
+SHOPIFY_STORE_URL = os.environ.get("SHOPIFY_STORE_URL")
+SHOPIFY_API_VERSION = os.environ.get("SHOPIFY_API_VERSION", "2024-01")
+SHOPIFY_ACCESS_TOKEN = os.environ.get("SHOPIFY_ACCESS_TOKEN")
+
+def get_shopify_session():
+    """Create Shopify session"""
+    if not SHOPIFY_ACCESS_TOKEN:
+        raise HTTPException(status_code=500, detail="Shopify access token not configured")
+    
+    session = shopify.Session(
+        shop_domain=SHOPIFY_STORE_URL,
+        version=SHOPIFY_API_VERSION,
+        token=SHOPIFY_ACCESS_TOKEN
+    )
+    shopify.ShopifyResource.activate_session(session)
+    return session
+
 # Routes
 @api_router.get("/")
 async def root():
