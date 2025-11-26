@@ -312,10 +312,101 @@ async def apply_group_discount(application: GroupApplication):
     await db.group_applications.insert_one(app_doc)
     return {"message": "Group discount application submitted successfully"}
 
+# Shopify integration routes
+@api_router.get("/shopify/products")
+async def get_shopify_products():
+    """Sync products from Shopify store"""
+    try:
+        session = get_shopify_session()
+        
+        # Get products from Shopify
+        shopify_products = shopify.Product.find(limit=250)
+        
+        synced_products = []
+        for shopify_product in shopify_products:
+            # Transform Shopify product to our format
+            variants = []
+            for variant in shopify_product.variants:
+                variants.append(ProductVariant(
+                    id=str(variant.id),
+                    name=variant.title or variant.option1 or "Default",
+                    price=float(variant.price),  
+                    sku=variant.sku or f"HH-{variant.id}",
+                    stock_quantity=variant.inventory_quantity or 0,
+                    image_url=shopify_product.image.src if shopify_product.image else ""
+                ))
+            
+            product = Product(
+                id=str(shopify_product.id),
+                name=shopify_product.title,
+                description=shopify_product.body_html or "HeelHook motorcycle accessory",
+                long_description=shopify_product.body_html or "Premium HeelHook product for motorcycle comfort",
+                category=shopify_product.product_type or "motorcycle_accessories",
+                variants=variants,
+                features=[
+                    "Synced from Shopify",
+                    "Real-time inventory",
+                    "Professional quality"
+                ],
+                specifications={
+                    "vendor": shopify_product.vendor,
+                    "product_type": shopify_product.product_type,
+                    "shopify_id": str(shopify_product.id)
+                }
+            )
+            
+            # Store in MongoDB
+            product_doc = product.model_dump()
+            product_doc['created_at'] = product_doc['created_at'].isoformat()
+            
+            await db.products.replace_one(
+                {"id": product.id},
+                product_doc,
+                upsert=True
+            )
+            
+            synced_products.append(product)
+        
+        return {
+            "message": f"Successfully synced {len(synced_products)} products from Shopify",
+            "products": synced_products
+        }
+        
+    except Exception as e:
+        logger.error(f"Shopify sync error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to sync Shopify products: {str(e)}")
+
+@api_router.get("/shopify/store-info")
+async def get_shopify_store_info():
+    """Get Shopify store information"""
+    try:
+        session = get_shopify_session()
+        shop = shopify.Shop.current()
+        
+        return {
+            "shop_name": shop.name,
+            "domain": shop.domain,
+            "email": shop.email,
+            "currency": shop.currency,
+            "timezone": shop.timezone,
+            "plan_name": shop.plan_name
+        }
+    except Exception as e:
+        logger.error(f"Shopify store info error: {str(e)}")  
+        raise HTTPException(status_code=500, detail=f"Failed to get store info: {str(e)}")
+
 # Initialize sample data
 @api_router.post("/init-data")
 async def initialize_sample_data():
-    # Check if products exist
+    # Try to sync from Shopify first
+    if SHOPIFY_ACCESS_TOKEN:
+        try:
+            await get_shopify_products()
+            return {"message": "Products synced from Shopify successfully"}
+        except Exception as e:
+            logger.warning(f"Shopify sync failed, using sample data: {str(e)}")
+    
+    # Fallback to sample data if Shopify sync fails
     existing_products = await db.products.count_documents({})
     if existing_products > 0:
         return {"message": "Sample data already exists"}
@@ -339,7 +430,7 @@ async def initialize_sample_data():
                 price=94.99,
                 sku="HH-PRO-BLK",
                 stock_quantity=30,
-                image_url="https://images.unsplash.com/photo-1691995456307-053d6c227492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
+                image_url="https://images.unsplash.com/photo-1691995456307-053d6c227492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHhjaHJvbWUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc2MDIxODU4N3ww&ixlib=rb-4.1.0&q=85"
             )
         ],
         features=[
