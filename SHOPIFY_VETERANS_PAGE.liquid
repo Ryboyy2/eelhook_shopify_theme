@@ -1,0 +1,295 @@
+{% comment %}
+  HeelHook Veterans Discount Page
+  File: templates/page.veterans.liquid or pages/veterans
+  
+  This template displays the veterans discount program with application form
+{% endcomment %}
+
+<div class="hh-veterans-page">
+  <!-- Hero Section -->
+  <section class="hh-veterans-hero">
+    <div class="hh-hero-overlay"></div>
+    <div class="hh-container">
+      <div class="hh-hero-content">
+        <div class="hh-badge-hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Honoring Our Heroes
+        </div>
+        
+        <h1 class="hh-hero-title">
+          VETERANS<br>
+          <span class="hh-hero-accent">DISCOUNT PROGRAM</span>
+        </h1>
+        
+        <p class="hh-hero-description">
+          A special thank you to those who served. Get <strong>15% off</strong> all HeelHook products 
+          with military verification. Because your service deserves recognition.
+        </p>
+        
+        <div class="hh-hero-badges">
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            All Branches Welcome
+          </div>
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Quick Verification
+          </div>
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            Lifetime Discount
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why We Support Veterans -->
+  <section class="hh-section">
+    <div class="hh-container">
+      <div class="hh-section-header">
+        <h2>Why We Support Our Veterans</h2>
+        <p>
+          At HeelHook, we believe in giving back to those who've given so much. 
+          Many veterans ride, and we want to make your journey more comfortable.
+        </p>
+      </div>
+
+      <div class="hh-benefits-grid">
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3>15% Off Forever</h3>
+          <p>
+            Once verified, you'll receive 15% off all HeelHook products for life. No expiration date.
+          </p>
+        </div>
+
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Giving Back</h3>
+          <p>
+            A portion of every veteran purchase is donated to organizations supporting veterans and their families.
+          </p>
+        </div>
+
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Community First</h3>
+          <p>
+            Join a community of veteran riders. Share stories, tips, and adventures with fellow service members.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="hh-section hh-form-section">
+    <div class="hh-container">
+      <div class="hh-form-wrapper">
+        <div class="hh-form-header">
+          <h2>Apply for Veterans Discount</h2>
+          <p>Complete the form below to get verified. Process typically takes 24-48 hours.</p>
+        </div>
+
+        {% if customer %}
+          {% form 'contact', id: 'veterans-application-form' %}
+            <input type="hidden" name="contact[tags]" value="veterans-discount-application">
+            
+            <div class="hh-form-field">
+              <label for="branch">Branch of Service *</label>
+              <select name="contact[branch]" id="branch" required class="hh-input hh-select">
+                <option value="">Select Branch</option>
+                <option value="army">U.S. Army</option>
+                <option value="navy">U.S. Navy</option>
+                <option value="air-force">U.S. Air Force</option>
+                <option value="marines">U.S. Marine Corps</option>
+                <option value="coast-guard">U.S. Coast Guard</option>
+                <option value="space-force">U.S. Space Force</option>
+                <option value="national-guard">National Guard</option>
+                <option value="reserves">Reserves</option>
+              </select>
+            </div>
+
+            <div class="hh-form-field">
+              <label for="service-years">Years of Service *</label>
+              <input 
+                type="text" 
+                name="contact[service_years]" 
+                id="service-years" 
+                placeholder="e.g., 2010-2015"
+                required 
+                class="hh-input"
+              />
+            </div>
+
+            <div class="hh-form-field">
+              <label for="discharge">Discharge Type *</label>
+              <select name="contact[discharge_type]" id="discharge" required class="hh-input hh-select">
+                <option value="">Select Discharge Type</option>
+                <option value="honorable">Honorable</option>
+                <option value="general">General</option>
+                <option value="medical">Medical</option>
+                <option value="other">Other</option>
+                <option value="active">Currently Active</option>
+              </select>
+            </div>
+
+            <div class="hh-form-field">
+              <label for="verification">Verification Document (Optional)</label>
+              <input 
+                type="text" 
+                name="contact[verification_document]" 
+                id="verification" 
+                placeholder="DD-214 number, VA ID number, or service number"
+                class="hh-input"
+              />
+              <p class="hh-field-help">
+                Providing a verification document helps speed up the approval process. 
+                You can also upload documents after submitting this form.
+              </p>
+            </div>
+
+            <input type="hidden" name="contact[email]" value="{{ customer.email }}">
+            <input type="hidden" name="contact[name]" value="{{ customer.name }}">
+
+            <button type="submit" class="hh-btn hh-btn-primary hh-btn-full">
+              Submit Application
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+
+            <p class="hh-form-disclaimer">
+              By submitting this form, you confirm that the information provided is accurate 
+              and you are eligible for veteran benefits.
+            </p>
+          {% endform %}
+        {% else %}
+          <div class="hh-login-notice">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>
+              <strong>Please log in or create an account</strong> to apply for the veterans discount. 
+              This helps us keep track of your application and apply the discount automatically to your account.
+            </div>
+          </div>
+          <div class="hh-login-actions">
+            <a href="/account/login" class="hh-btn hh-btn-primary">
+              Log In
+            </a>
+            <a href="/account/register" class="hh-btn hh-btn-secondary">
+              Create Account
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="hh-section">
+    <div class="hh-container">
+      <h2 class="hh-section-title">Frequently Asked Questions</h2>
+
+      <div class="hh-faq-grid">
+        <div class="hh-faq-item">
+          <h3>Who is eligible for the veterans discount?</h3>
+          <p>
+            All U.S. military veterans, active duty service members, and reservists from all branches 
+            (Army, Navy, Air Force, Marines, Coast Guard, Space Force, National Guard) are eligible.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>How long does verification take?</h3>
+          <p>
+            Most applications are reviewed within 24-48 hours. You'll receive an email notification 
+            once your discount is approved and activated on your account.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>What documents do I need?</h3>
+          <p>
+            While not required for initial application, having your DD-214, VA ID card, or military ID 
+            can speed up verification. You can provide these details in the form or upload them later.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>Can family members use the discount?</h3>
+          <p>
+            The 15% discount is for the verified veteran's personal use. However, purchases made by 
+            the veteran can be gifts for family members. Contact us for family member discount inquiries.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>Is there a limit on how many times I can use the discount?</h3>
+          <p>
+            No! Once verified, you receive 15% off all HeelHook products for life with no purchase limits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="hh-cta-section">
+    <div class="hh-container">
+      <div class="hh-cta-box">
+        <h2>Thank You for Your Service</h2>
+        <p>
+          Questions about the veterans discount program? We're here to help.
+        </p>
+        <a href="/pages/contact" class="hh-btn hh-btn-primary">
+          Contact Support
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JavaScript for form handling -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('veterans-application-form');
+    
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        // Shopify will handle the form submission
+        // Show a thank you message
+        setTimeout(function() {
+          if (window.location.search.indexOf('contact_posted') > -1) {
+            alert('Application submitted successfully! We will review your application within 24-48 hours.');
+          }
+        }, 100);
+      });
+    }
+  });
+</script>
