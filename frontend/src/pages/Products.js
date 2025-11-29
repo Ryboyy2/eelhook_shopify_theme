@@ -269,15 +269,21 @@ const Products = () => {
                   <div className="space-y-3">
                     <button
                       onClick={() => handleAddToCart(product)}
-                      className="hh-btn w-full justify-center text-lg py-3"
+                      disabled={selectedVariant.stock_quantity === 0}
+                      className={`hh-btn w-full justify-center text-lg py-4 ${
+                        selectedVariant.stock_quantity === 0 
+                          ? 'opacity-50 cursor-not-allowed' 
+                          : ''
+                      }`}
                       data-testid={`add-to-cart-${product.name.toLowerCase().replace(' ', '-')}`}
                     >
-                      Add to Cart - ${selectedVariant.price}
+                      <ShoppingCart size={20} />
+                      {selectedVariant.stock_quantity === 0 ? 'Out of Stock' : `Add to Cart - $${selectedVariant.price}`}
                     </button>
                     
                     <Link
                       to={`/products/${product.id}`}
-                      className="hh-btn-outline w-full justify-center text-center py-3 flex items-center"
+                      className="hh-btn-ghost w-full justify-center text-center py-3 flex items-center"
                     >
                       View Full Details
                       <ArrowRight size={18} className="ml-2" />
