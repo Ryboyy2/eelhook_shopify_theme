@@ -173,19 +173,39 @@ const Products = () => {
             return (
               <div key={product.id} className="hh-glass rounded-2xl overflow-hidden animate-fade-in">
                 {/* Product Image */}
-                <div className="aspect-square bg-ink relative overflow-hidden">
+                <div className="aspect-square bg-gunmetal-black relative overflow-hidden group">
                   <img
                     src={selectedVariant.image_url}
                     alt={`${product.name} - ${selectedVariant.name}`}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  {product.made_in_usa && (
-                    <div className="absolute top-4 left-4">
-                      <div className="hh-chip hh-chip-success">
-                        🇺🇸 Made in USA
+                  
+                  {/* Overlay with gradient on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-black via-transparent to-transparent opacity-0 group-hover:opacity-60 transition-opacity duration-300"></div>
+                  
+                  {/* Badges */}
+                  <div className="absolute top-4 left-4 flex flex-col gap-2">
+                    {product.made_in_usa && (
+                      <div className="hh-chip hh-chip-success backdrop-blur-md">
+                        <Award size={14} />
+                        <span>Made in USA</span>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
+                  
+                  {/* Stock indicator */}
+                  <div className="absolute top-4 right-4">
+                    {selectedVariant.stock_quantity > 0 ? (
+                      <div className="hh-chip hh-chip-success backdrop-blur-md">
+                        <Package size={14} />
+                        <span>In Stock</span>
+                      </div>
+                    ) : (
+                      <div className="hh-chip backdrop-blur-md border-red-500 text-red-500">
+                        <span>Out of Stock</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Product Details */}
