@@ -165,9 +165,9 @@ const Products = () => {
       </section>
 
       {/* Products Grid */}
-      <section className="hh-container py-8">
+      <section className="hh-container py-12">
         <div className="grid lg:grid-cols-2 gap-12">
-          {products.map((product) => {
+          {sortedProducts.map((product) => {
             const selectedVariant = getSelectedVariant(product);
             
             return (
