@@ -154,7 +154,9 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     return User(**user)
 
 # Shopify Integration
-import shopify
+# Note: Using requests library for Shopify API calls instead of shopify library
+# due to Python 3 compatibility issues with shopify package
+import httpx
 from datetime import timedelta
 
 # Shopify configuration
@@ -164,18 +166,19 @@ SHOPIFY_STORE_URL = os.environ.get("SHOPIFY_STORE_URL")
 SHOPIFY_API_VERSION = os.environ.get("SHOPIFY_API_VERSION", "2024-01")
 SHOPIFY_ACCESS_TOKEN = os.environ.get("SHOPIFY_ACCESS_TOKEN")
 
-def get_shopify_session():
-    """Create Shopify session"""
+def get_shopify_headers():
+    """Get Shopify API headers"""
     if not SHOPIFY_ACCESS_TOKEN:
         raise HTTPException(status_code=500, detail="Shopify access token not configured")
     
-    session = shopify.Session(
-        shop_domain=SHOPIFY_STORE_URL,
-        version=SHOPIFY_API_VERSION,
-        token=SHOPIFY_ACCESS_TOKEN
-    )
-    shopify.ShopifyResource.activate_session(session)
-    return session
+    return {
+        "X-Shopify-Access-Token": SHOPIFY_ACCESS_TOKEN,
+        "Content-Type": "application/json"
+    }
+
+def get_shopify_api_url(endpoint: str) -> str:
+    """Build Shopify API URL"""
+    return f"https://{SHOPIFY_STORE_URL}/admin/api/{SHOPIFY_API_VERSION}/{endpoint}"
 
 # Routes
 @api_router.get("/")
