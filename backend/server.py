@@ -393,16 +393,23 @@ async def get_shopify_products():
 async def get_shopify_store_info():
     """Get Shopify store information"""
     try:
-        session = get_shopify_session()
-        shop = shopify.Shop.current()
+        headers = get_shopify_headers()
+        url = get_shopify_api_url("shop.json")
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=headers, timeout=30.0)
+            response.raise_for_status()
+            data = response.json()
+        
+        shop = data.get("shop", {})
         
         return {
-            "shop_name": shop.name,
-            "domain": shop.domain,
-            "email": shop.email,
-            "currency": shop.currency,
-            "timezone": shop.timezone,
-            "plan_name": shop.plan_name
+            "shop_name": shop.get("name"),
+            "domain": shop.get("domain"),
+            "email": shop.get("email"),
+            "currency": shop.get("currency"),
+            "timezone": shop.get("timezone"),
+            "plan_name": shop.get("plan_name")
         }
     except Exception as e:
         logger.error(f"Shopify store info error: {str(e)}")  
