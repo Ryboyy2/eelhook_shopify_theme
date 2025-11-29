@@ -1,0 +1,451 @@
+{% comment %}
+  HeelHook Product Detail Page Template
+  File: sections/product-template.liquid or templates/product.liquid
+  
+  This template displays individual product details with HeelHook branding
+{% endcomment %}
+
+<div class="hh-product-detail">
+  <!-- Breadcrumb -->
+  <div class="hh-breadcrumb">
+    <div class="hh-container">
+      <a href="/">Home</a>
+      <span class="separator">›</span>
+      <a href="/collections/all">Products</a>
+      <span class="separator">›</span>
+      <span class="current">{{ product.title }}</span>
+    </div>
+  </div>
+
+  <!-- Main Product Section -->
+  <div class="hh-product-main">
+    <div class="hh-container">
+      <div class="hh-product-grid">
+        
+        <!-- Left Column: Images -->
+        <div class="hh-product-images">
+          <!-- Main Image -->
+          <div class="hh-main-image-wrapper">
+            <img 
+              id="hh-main-image"
+              src="{{ product.featured_image | img_url: '1000x1000' }}" 
+              alt="{{ product.title }}"
+              class="hh-main-image"
+            />
+            
+            <!-- Badges -->
+            <div class="hh-product-badges">
+              {% if product.tags contains 'made-in-usa' %}
+                <span class="hh-badge hh-badge-usa">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  Made in USA
+                </span>
+              {% endif %}
+              
+              {% if product.available %}
+                <span class="hh-badge hh-badge-stock">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <path d="M7 7h10v10H7z"/>
+                  </svg>
+                  In Stock
+                </span>
+              {% else %}
+                <span class="hh-badge hh-badge-out">Out of Stock</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Thumbnail Gallery -->
+          <div class="hh-thumbnails">
+            {% for image in product.images limit: 4 %}
+              <button 
+                class="hh-thumbnail {% if forloop.first %}active{% endif %}"
+                onclick="changeMainImage('{{ image | img_url: '1000x1000' }}', this)"
+              >
+                <img src="{{ image | img_url: '200x200' }}" alt="{{ product.title }} - Image {{ forloop.index }}"/>
+              </button>
+            {% endfor %}
+          </div>
+
+          <!-- Trust Indicators -->
+          <div class="hh-trust-box">
+            <div class="hh-trust-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <div>
+                <div class="hh-trust-title">Lifetime Warranty</div>
+                <div class="hh-trust-subtitle">Guaranteed forever</div>
+              </div>
+            </div>
+            
+            <div class="hh-trust-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <div>
+                <div class="hh-trust-title">Free Shipping</div>
+                <div class="hh-trust-subtitle">Orders over $75</div>
+              </div>
+            </div>
+            
+            <div class="hh-trust-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <div>
+                <div class="hh-trust-title">Made in USA</div>
+                <div class="hh-trust-subtitle">Premium quality</div>
+              </div>
+            </div>
+            
+            <div class="hh-trust-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5 4.21 12 6.81 16.5 4.21"/><polyline points="7.5 19.79 7.5 14.6 3 12"/><polyline points="21 12 16.5 14.6 16.5 19.79"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <div>
+                <div class="hh-trust-title">Easy Returns</div>
+                <div class="hh-trust-subtitle">30-day guarantee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Product Info -->
+        <div class="hh-product-info">
+          <!-- Product Title -->
+          <h1 class="hh-product-title">{{ product.title }}</h1>
+          
+          <!-- Short Description -->
+          <p class="hh-product-description">
+            {{ product.description | truncatewords: 30 }}
+          </p>
+
+          <!-- Price Box -->
+          <div class="hh-price-box">
+            <span class="hh-price" id="hh-variant-price">
+              {{ product.selected_or_first_available_variant.price | money }}
+            </span>
+            <span class="hh-compare-price">
+              {{ product.selected_or_first_available_variant.compare_at_price | money }}
+            </span>
+            <span class="hh-save-badge">Save 20%</span>
+          </div>
+
+          <!-- Product Form -->
+          {% form 'product', product, id: 'hh-product-form' %}
+            
+            <!-- Variant Selector -->
+            {% unless product.has_only_default_variant %}
+              <div class="hh-variant-selector">
+                <h3 class="hh-selector-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                  Select Finish
+                </h3>
+                
+                <div class="hh-variant-grid">
+                  {% for variant in product.variants %}
+                    <label class="hh-variant-option {% if variant == product.selected_or_first_available_variant %}active{% endif %}">
+                      <input 
+                        type="radio" 
+                        name="id" 
+                        value="{{ variant.id }}" 
+                        {% if variant == product.selected_or_first_available_variant %}checked{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                        data-price="{{ variant.price | money }}"
+                        data-image="{{ variant.image | img_url: '1000x1000' }}"
+                        onchange="updateVariant(this)"
+                      />
+                      <div class="hh-variant-content">
+                        <div class="hh-variant-name">{{ variant.title }}</div>
+                        <div class="hh-variant-price">{{ variant.price | money }}</div>
+                        <div class="hh-variant-sku">SKU: {{ variant.sku }}</div>
+                        {% if variant.available %}
+                          <div class="hh-variant-stock">✓ In Stock ({{ variant.inventory_quantity }} available)</div>
+                        {% else %}
+                          <div class="hh-variant-out">Out of Stock</div>
+                        {% endif %}
+                      </div>
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endunless %}
+
+            <!-- Quantity Selector -->
+            <div class="hh-quantity-selector">
+              <h3 class="hh-selector-title">Quantity</h3>
+              <div class="hh-quantity-controls">
+                <button type="button" class="hh-qty-btn" onclick="changeQuantity(-1)">−</button>
+                <input 
+                  type="number" 
+                  id="hh-quantity" 
+                  name="quantity" 
+                  value="1" 
+                  min="1" 
+                  max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+                  class="hh-qty-input"
+                />
+                <button type="button" class="hh-qty-btn" onclick="changeQuantity(1)">+</button>
+              </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <div class="hh-actions">
+              <button 
+                type="submit" 
+                name="add"
+                id="hh-add-to-cart"
+                class="hh-btn hh-btn-primary"
+                {% unless product.available %}disabled{% endunless %}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                {% if product.available %}
+                  Add to Cart - <span id="hh-total-price">{{ product.selected_or_first_available_variant.price | money }}</span>
+                {% else %}
+                  Out of Stock
+                {% endif %}
+              </button>
+              
+              <a href="/collections/all" class="hh-btn hh-btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Continue Shopping
+              </a>
+            </div>
+
+          {% endform %}
+
+          <!-- Special Offers -->
+          <div class="hh-special-offers">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>
+              <div class="hh-offer-title">Special Discounts Available</div>
+              <div class="hh-offer-list">
+                <div>🎖️ <a href="/pages/veterans">Veterans save 15%</a></div>
+                <div>🏍️ <a href="/pages/groups">Motorcycle clubs get group discounts</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Section -->
+  <div class="hh-product-tabs">
+    <div class="hh-container">
+      <div class="hh-tabs-wrapper">
+        <!-- Tab Headers -->
+        <div class="hh-tab-headers">
+          <button class="hh-tab-header active" onclick="switchTab('features')">
+            Features & Benefits
+          </button>
+          <button class="hh-tab-header" onclick="switchTab('specs')">
+            Specifications
+          </button>
+          <button class="hh-tab-header" onclick="switchTab('description')">
+            Description
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="hh-tab-content">
+          <!-- Features Tab -->
+          <div id="hh-tab-features" class="hh-tab-pane active">
+            <h2>Key Features</h2>
+            <div class="hh-features-grid">
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Ergonomic heel support design</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Reduces fatigue on long rides</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Premium materials and construction</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Easy installation - no tools required</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Compatible with most motorcycles</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Lifetime warranty</p>
+              </div>
+              <div class="hh-feature-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <p>Made in USA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specifications Tab -->
+          <div id="hh-tab-specs" class="hh-tab-pane">
+            <h2>Technical Specifications</h2>
+            <div class="hh-specs-grid">
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Material</span>
+                <span class="hh-spec-value">Aircraft-grade aluminum</span>
+              </div>
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Weight</span>
+                <span class="hh-spec-value">1.2 lbs</span>
+              </div>
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Dimensions</span>
+                <span class="hh-spec-value">4.5" x 3.2" x 1.8"</span>
+              </div>
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Compatibility</span>
+                <span class="hh-spec-value">Universal fit for most motorcycles</span>
+              </div>
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Installation</span>
+                <span class="hh-spec-value">Tool-free installation</span>
+              </div>
+              <div class="hh-spec-row">
+                <span class="hh-spec-label">Warranty</span>
+                <span class="hh-spec-value">Lifetime warranty</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Tab -->
+          <div id="hh-tab-description" class="hh-tab-pane">
+            <h2>Product Description</h2>
+            <div class="hh-description-content">
+              {{ product.content }}
+              
+              <div class="hh-why-choose">
+                <h3>Why Choose HeelHook?</h3>
+                <p>
+                  Every HeelHook product is engineered with precision and manufactured in the USA 
+                  using premium materials. We stand behind our products with a lifetime warranty 
+                  because we know they're built to last. Join thousands of riders who have 
+                  discovered the difference HeelHook makes on every ride.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="hh-product-cta">
+    <div class="hh-container">
+      <div class="hh-cta-content">
+        <h2>Ready to Transform Your Ride?</h2>
+        <p>
+          Experience the HeelHook difference. Premium comfort, unmatched durability, 
+          backed by our lifetime warranty.
+        </p>
+        <div class="hh-cta-buttons">
+          <a href="/pages/veterans" class="hh-btn hh-btn-primary">
+            🎖️ Veterans Save 15%
+          </a>
+          <a href="/pages/groups" class="hh-btn hh-btn-primary">
+            🏍️ Group Discounts
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  // Change main image
+  function changeMainImage(imageUrl, thumbnail) {
+    document.getElementById('hh-main-image').src = imageUrl;
+    
+    // Update active thumbnail
+    document.querySelectorAll('.hh-thumbnail').forEach(t => t.classList.remove('active'));
+    thumbnail.classList.add('active');
+  }
+
+  // Update variant (price, image, etc.)
+  function updateVariant(radio) {
+    const price = radio.getAttribute('data-price');
+    const image = radio.getAttribute('data-image');
+    
+    // Update price
+    document.getElementById('hh-variant-price').textContent = price;
+    
+    // Update total price based on quantity
+    const quantity = parseInt(document.getElementById('hh-quantity').value);
+    const priceNum = parseFloat(price.replace(/[^0-9.]/g, ''));
+    const total = (priceNum * quantity).toFixed(2);
+    document.getElementById('hh-total-price').textContent = '$' + total;
+    
+    // Update image if available
+    if (image && image !== 'null') {
+      document.getElementById('hh-main-image').src = image;
+    }
+    
+    // Update active state
+    document.querySelectorAll('.hh-variant-option').forEach(opt => opt.classList.remove('active'));
+    radio.closest('.hh-variant-option').classList.add('active');
+  }
+
+  // Change quantity
+  function changeQuantity(delta) {
+    const input = document.getElementById('hh-quantity');
+    const current = parseInt(input.value);
+    const newValue = Math.max(1, Math.min(current + delta, parseInt(input.max)));
+    input.value = newValue;
+    
+    // Update total price
+    const selectedVariant = document.querySelector('input[name="id"]:checked');
+    if (selectedVariant) {
+      updateVariant(selectedVariant);
+    }
+  }
+
+  // Switch tabs
+  function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.hh-tab-pane').forEach(pane => {
+      pane.classList.remove('active');
+    });
+    document.querySelectorAll('.hh-tab-header').forEach(header => {
+      header.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById('hh-tab-' + tabName).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
