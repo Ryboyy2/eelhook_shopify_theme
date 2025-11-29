@@ -320,31 +320,41 @@ async def apply_group_discount(application: GroupApplication):
 async def get_shopify_products():
     """Sync products from Shopify store"""
     try:
-        session = get_shopify_session()
+        headers = get_shopify_headers()
+        url = get_shopify_api_url("products.json?limit=250")
         
-        # Get products from Shopify
-        shopify_products = shopify.Product.find(limit=250)
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=headers, timeout=30.0)
+            response.raise_for_status()
+            data = response.json()
         
+        shopify_products = data.get("products", [])
         synced_products = []
+        
         for shopify_product in shopify_products:
             # Transform Shopify product to our format
             variants = []
-            for variant in shopify_product.variants:
+            for variant in shopify_product.get("variants", []):
+                # Get first image or product image
+                image_url = ""
+                if shopify_product.get("images"):
+                    image_url = shopify_product["images"][0].get("src", "")
+                
                 variants.append(ProductVariant(
-                    id=str(variant.id),
-                    name=variant.title or variant.option1 or "Default",
-                    price=float(variant.price),  
-                    sku=variant.sku or f"HH-{variant.id}",
-                    stock_quantity=variant.inventory_quantity or 0,
-                    image_url=shopify_product.image.src if shopify_product.image else ""
+                    id=str(variant["id"]),
+                    name=variant.get("title") or variant.get("option1") or "Default",
+                    price=float(variant.get("price", 0)),  
+                    sku=variant.get("sku") or f"HH-{variant['id']}",
+                    stock_quantity=variant.get("inventory_quantity", 0),
+                    image_url=image_url
                 ))
             
             product = Product(
-                id=str(shopify_product.id),
-                name=shopify_product.title,
-                description=shopify_product.body_html or "HeelHook motorcycle accessory",
-                long_description=shopify_product.body_html or "Premium HeelHook product for motorcycle comfort",
-                category=shopify_product.product_type or "motorcycle_accessories",
+                id=str(shopify_product["id"]),
+                name=shopify_product["title"],
+                description=shopify_product.get("body_html", "HeelHook motorcycle accessory"),
+                long_description=shopify_product.get("body_html", "Premium HeelHook product for motorcycle comfort"),
+                category=shopify_product.get("product_type", "motorcycle_accessories"),
                 variants=variants,
                 features=[
                     "Synced from Shopify",
@@ -352,9 +362,9 @@ async def get_shopify_products():
                     "Professional quality"
                 ],
                 specifications={
-                    "vendor": shopify_product.vendor,
-                    "product_type": shopify_product.product_type,
-                    "shopify_id": str(shopify_product.id)
+                    "vendor": shopify_product.get("vendor", "HeelHook"),
+                    "product_type": shopify_product.get("product_type", ""),
+                    "shopify_id": str(shopify_product["id"])
                 }
             )
             
