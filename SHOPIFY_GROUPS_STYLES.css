@@ -1,0 +1,585 @@
+/* ===================================================================
+   HEELHOOK GROUP DISCOUNTS PAGE STYLES
+   Copy this CSS to your Shopify theme's CSS file
+   =================================================================== */
+
+/* Groups Page Container */
+.hh-groups-page {
+  background: #1A1A1A;
+  min-height: 100vh;
+}
+
+/* === HERO SECTION === */
+.hh-groups-hero {
+  position: relative;
+  background: linear-gradient(135deg, #1A1A1A 0%, #2F3236 50%, #1A1A1A 100%);
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+/* Reuse all hero styles from veterans page */
+.hh-hero-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 35px,
+    rgba(255, 255, 255, 0.05) 35px,
+    rgba(255, 255, 255, 0.05) 70px
+  );
+}
+
+.hh-hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hh-badge-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 106, 0, 0.1);
+  border: 1px solid #FF6A00;
+  color: #FF6A00;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.hh-badge-hero svg {
+  flex-shrink: 0;
+}
+
+.hh-hero-title {
+  font-family: 'Saira Condensed', 'Oswald', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .hh-hero-title {
+    font-size: 48px;
+  }
+}
+
+.hh-hero-accent {
+  color: #FF6A00;
+}
+
+.hh-hero-description {
+  font-size: 20px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 800px;
+  margin: 0 auto 32px;
+}
+
+.hh-hero-description strong {
+  color: #FF6A00;
+  font-weight: 700;
+}
+
+.hh-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-center;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.hh-hero-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #D1D1D1;
+}
+
+.hh-hero-badge-item svg {
+  color: #FF6A00;
+  flex-shrink: 0;
+}
+
+/* === SECTION STYLES === */
+.hh-section {
+  padding: 80px 0;
+}
+
+.hh-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hh-section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.hh-section-header h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .hh-section-header h2 {
+    font-size: 32px;
+  }
+}
+
+.hh-section-header p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hh-section-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* === BENEFITS GRID === */
+.hh-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .hh-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.hh-benefit-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 209, 209, 0.15);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.hh-benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 106, 0, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hh-benefit-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 106, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.hh-benefit-icon svg {
+  color: #FF6A00;
+}
+
+.hh-benefit-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.hh-benefit-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* === PRICING SECTION === */
+.hh-pricing-section {
+  background: #242424;
+}
+
+.hh-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .hh-pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.hh-pricing-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 2px solid #708090;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hh-pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 106, 0, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hh-pricing-featured {
+  border-color: #FF6A00;
+  box-shadow: 0 10px 30px rgba(255, 106, 0, 0.2);
+}
+
+.hh-pricing-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FF6A00;
+  color: #FFFFFF;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hh-pricing-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.hh-pricing-units {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 32px;
+}
+
+.hh-pricing-amount {
+  margin-bottom: 32px;
+}
+
+.hh-pricing-percent {
+  display: block;
+  font-size: 64px;
+  font-weight: 700;
+  color: #FF6A00;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.hh-pricing-label {
+  display: block;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hh-pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.hh-pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.hh-pricing-features li:last-child {
+  margin-bottom: 0;
+}
+
+.hh-pricing-features svg {
+  color: #FF6A00;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* === FORM SECTION === */
+.hh-form-section {
+  background: #1A1A1A;
+}
+
+.hh-form-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 209, 209, 0.15);
+  border-radius: 16px;
+  padding: 48px;
+}
+
+@media (max-width: 768px) {
+  .hh-form-wrapper {
+    padding: 32px 24px;
+  }
+}
+
+.hh-form-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hh-form-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.hh-form-header p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.hh-form-field {
+  margin-bottom: 24px;
+}
+
+.hh-form-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.hh-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .hh-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hh-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #2F3236;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.hh-input:focus {
+  outline: none;
+  border-color: #FF6A00;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.1);
+}
+
+.hh-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hh-select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23D1D1D1" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px auto;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.hh-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.hh-form-disclaimer {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* === BUTTONS === */
+.hh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.hh-btn-primary {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  color: #FFFFFF;
+  border: 1.5px solid #D1D1D1;
+}
+
+.hh-btn-primary:hover {
+  border-color: #FF6A00;
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.hh-btn-full {
+  width: 100%;
+}
+
+/* === FAQ GRID === */
+.hh-faq-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.hh-faq-item {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 209, 209, 0.15);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.hh-faq-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.hh-faq-item p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* === CTA SECTION === */
+.hh-cta-section {
+  padding: 80px 0;
+}
+
+.hh-cta-box {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2F3236 50%, #1A1A1A 100%);
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hh-cta-box {
+    padding: 40px 24px;
+  }
+}
+
+.hh-cta-box h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .hh-cta-box h2 {
+    font-size: 28px;
+  }
+}
+
+.hh-cta-box p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+@media (max-width: 768px) {
+  .hh-cta-box p {
+    font-size: 18px;
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .hh-section {
+    padding: 60px 0;
+  }
+  
+  .hh-groups-hero {
+    padding: 60px 0;
+  }
+  
+  .hh-hero-badges {
+    flex-direction: column;
+    align-items: center;
+  }
+}
