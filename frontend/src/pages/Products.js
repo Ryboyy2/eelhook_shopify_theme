@@ -68,11 +68,28 @@ const Products = () => {
     return product.variants.find(v => v.id === selectedVariants[product.id]) || product.variants[0];
   };
 
+  const sortedProducts = [...products].sort((a, b) => {
+    if (sortBy === 'price-low') {
+      const priceA = Math.min(...a.variants.map(v => v.price));
+      const priceB = Math.min(...b.variants.map(v => v.price));
+      return priceA - priceB;
+    }
+    if (sortBy === 'price-high') {
+      const priceA = Math.max(...a.variants.map(v => v.price));
+      const priceB = Math.max(...b.variants.map(v => v.price));
+      return priceB - priceA;
+    }
+    return 0; // featured - default order
+  });
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="hh-glass p-8 rounded-2xl">
-          <div className="animate-pulse text-chrome">Loading products...</div>
+          <div className="flex items-center gap-3">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-american-orange"></div>
+            <div className="text-chrome font-medium">Loading premium products...</div>
+          </div>
         </div>
       </div>
     );
@@ -80,18 +97,70 @@ const Products = () => {
 
   return (
     <div className="min-h-screen" data-testid="products-page">
-      {/* Header */}
-      <section className="hh-container py-16">
-        <div className="text-center animate-fade-in-up">
-          <h1 className="text-5xl font-bold text-chrome mb-6">
-            Premium Motorcycle<br />
-            <span className="text-gradient">Heel Support</span>
-          </h1>
-          <p className="text-xl text-muted max-w-3xl mx-auto leading-relaxed">
-            Engineered for comfort, built for durability. Our HeelHook products provide 
-            ergonomic relief and reduce fatigue on long rides, allowing you to focus 
-            on what matters most – the road ahead.
-          </p>
+      {/* Hero Header Section */}
+      <section className="hh-metallic-gradient relative py-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px)'
+          }}></div>
+        </div>
+        
+        <div className="hh-container relative z-10">
+          <div className="text-center animate-fade-in-up max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-american-orange bg-opacity-10 border border-american-orange mb-6">
+              <Award size={16} className="text-american-orange" />
+              <span className="text-sm font-semibold text-american-orange uppercase tracking-wide">Premium Collection</span>
+            </div>
+            
+            <h1 className="display-font text-5xl md:text-6xl lg:text-7xl mb-6">
+              ENGINEERED FOR
+              <span className="block text-american-orange mt-2">THE LONG HAUL</span>
+            </h1>
+            
+            <p className="text-lg md:text-xl text-text-primary max-w-3xl mx-auto leading-relaxed mb-8">
+              Experience unparalleled comfort with HeelHook's premium motorcycle accessories. 
+              Precision-engineered to reduce fatigue and enhance your riding experience on every journey.
+            </p>
+            
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <div className="flex items-center gap-2 text-matte-silver">
+                <Shield size={18} className="text-american-orange" />
+                <span>Lifetime Warranty</span>
+              </div>
+              <div className="flex items-center gap-2 text-matte-silver">
+                <Zap size={18} className="text-american-orange" />
+                <span>Free Shipping $75+</span>
+              </div>
+              <div className="flex items-center gap-2 text-matte-silver">
+                <Award size={18} className="text-american-orange" />
+                <span>Made in USA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter & Sort Bar */}
+      <section className="hh-container py-8 border-b border-industrial-steel">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="text-text-subtle">
+            <span className="font-semibold text-white">{sortedProducts.length}</span> Premium Product{sortedProducts.length !== 1 ? 's' : ''}
+          </div>
+          
+          <div className="flex items-center gap-3">
+            <label htmlFor="sort-select" className="text-text-subtle text-sm">Sort by:</label>
+            <select
+              id="sort-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="hh-input hh-select py-2 px-4 text-sm min-w-[160px]"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
         </div>
       </section>
 
