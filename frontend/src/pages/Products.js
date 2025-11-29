@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, Star, ArrowRight } from 'lucide-react';
+import { CheckCircle, Star, ArrowRight, ShoppingCart, Shield, Zap, Award, Package } from 'lucide-react';
 import axios from 'axios';
 import { useCart } from '../App';
 import { toast } from 'sonner';
@@ -12,6 +12,7 @@ const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedVariants, setSelectedVariants] = useState({});
+  const [sortBy, setSortBy] = useState('featured');
   const { addToCart } = useCart();
 
   useEffect(() => {
