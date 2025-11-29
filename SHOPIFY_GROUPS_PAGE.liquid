@@ -1,0 +1,428 @@
+{% comment %}
+  HeelHook Group Discounts Page
+  File: templates/page.groups.liquid or pages/groups
+  
+  This template displays the group/bulk discount program for motorcycle clubs
+{% endcomment %}
+
+<div class="hh-groups-page">
+  <!-- Hero Section -->
+  <section class="hh-groups-hero">
+    <div class="hh-hero-overlay"></div>
+    <div class="hh-container">
+      <div class="hh-hero-content">
+        <div class="hh-badge-hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Ride Together, Save Together
+        </div>
+        
+        <h1 class="hh-hero-title">
+          MOTORCYCLE CLUB<br>
+          <span class="hh-hero-accent">GROUP DISCOUNTS</span>
+        </h1>
+        
+        <p class="hh-hero-description">
+          Special pricing for motorcycle clubs, riding groups, and dealerships. The more you order, the more you save. 
+          <strong>Get up to 25% off</strong> on bulk orders.
+        </p>
+        
+        <div class="hh-hero-badges">
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+            Volume Pricing
+          </div>
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            Bulk Orders Welcome
+          </div>
+          <div class="hh-hero-badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            Custom Solutions
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="hh-section">
+    <div class="hh-container">
+      <div class="hh-section-header">
+        <h2>Benefits of Group Ordering</h2>
+        <p>
+          Whether you're a riding club, dealership, or motorcycle organization, 
+          we offer special pricing to outfit your entire crew.
+        </p>
+      </div>
+
+      <div class="hh-benefits-grid">
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <h3>Volume Discounts</h3>
+          <p>
+            Save 10-25% based on order quantity. The more you buy, the more you save. 
+            Discounts apply to all HeelHook products.
+          </p>
+        </div>
+
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <h3>Flexible Options</h3>
+          <p>
+            Mix and match products and finishes. Split shipments or single delivery. 
+            Custom packaging available for clubs.
+          </p>
+        </div>
+
+        <div class="hh-benefit-card">
+          <div class="hh-benefit-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>Easy Ordering</h3>
+          <p>
+            Simple group ordering process. One invoice, multiple payment options. 
+            Dedicated support for large orders.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tiers -->
+  <section class="hh-section hh-pricing-section">
+    <div class="hh-container">
+      <div class="hh-section-header">
+        <h2>Volume Pricing Tiers</h2>
+        <p>Transparent pricing based on order quantity</p>
+      </div>
+
+      <div class="hh-pricing-grid">
+        <div class="hh-pricing-card">
+          <h3 class="hh-pricing-title">Small Groups</h3>
+          <p class="hh-pricing-units">5-9 units</p>
+          <div class="hh-pricing-amount">
+            <span class="hh-pricing-percent">10%</span>
+            <span class="hh-pricing-label">OFF</span>
+          </div>
+          <ul class="hh-pricing-features">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Perfect for small riding clubs
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Standard shipping
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Email support
+            </li>
+          </ul>
+        </div>
+
+        <div class="hh-pricing-card hh-pricing-featured">
+          <div class="hh-pricing-badge">MOST POPULAR</div>
+          <h3 class="hh-pricing-title">Medium Groups</h3>
+          <p class="hh-pricing-units">10-24 units</p>
+          <div class="hh-pricing-amount">
+            <span class="hh-pricing-percent">15%</span>
+            <span class="hh-pricing-label">OFF</span>
+          </div>
+          <ul class="hh-pricing-features">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Great for clubs & groups
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Free shipping
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Priority support
+            </li>
+          </ul>
+        </div>
+
+        <div class="hh-pricing-card">
+          <h3 class="hh-pricing-title">Large Groups</h3>
+          <p class="hh-pricing-units">25+ units</p>
+          <div class="hh-pricing-amount">
+            <span class="hh-pricing-percent">25%</span>
+            <span class="hh-pricing-label">OFF</span>
+          </div>
+          <ul class="hh-pricing-features">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Dealerships & large clubs
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Free expedited shipping
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Dedicated account manager
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Custom packaging options
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="hh-section hh-form-section">
+    <div class="hh-container">
+      <div class="hh-form-wrapper">
+        <div class="hh-form-header">
+          <h2>Apply for Group Discount</h2>
+          <p>Fill out the form below and we'll get back to you within 24-48 hours with a custom quote.</p>
+        </div>
+
+        {% form 'contact', id: 'group-application-form' %}
+          <input type="hidden" name="contact[tags]" value="group-discount-application">
+          
+          <div class="hh-form-field">
+            <label for="org-name">Organization/Club Name *</label>
+            <input 
+              type="text" 
+              name="contact[organization_name]" 
+              id="org-name" 
+              placeholder="e.g., Iron Riders MC"
+              required 
+              class="hh-input"
+            />
+          </div>
+
+          <div class="hh-form-field">
+            <label for="org-type">Organization Type *</label>
+            <select name="contact[organization_type]" id="org-type" required class="hh-input hh-select">
+              <option value="">Select Type</option>
+              <option value="riding-club">Riding Club / MC</option>
+              <option value="dealership">Motorcycle Dealership</option>
+              <option value="tour-company">Tour Company</option>
+              <option value="rental">Rental Company</option>
+              <option value="corporate">Corporate Group</option>
+              <option value="event">Event Organizer</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="hh-form-field">
+            <label for="contact-name">Contact Name *</label>
+            <input 
+              type="text" 
+              name="contact[name]" 
+              id="contact-name" 
+              placeholder="Your full name"
+              required 
+              class="hh-input"
+            />
+          </div>
+
+          <div class="hh-form-field">
+            <label for="contact-email">Contact Email *</label>
+            <input 
+              type="email" 
+              name="contact[email]" 
+              id="contact-email" 
+              placeholder="your@email.com"
+              required 
+              class="hh-input"
+            />
+          </div>
+
+          <div class="hh-form-field">
+            <label for="contact-phone">Contact Phone</label>
+            <input 
+              type="tel" 
+              name="contact[phone]" 
+              id="contact-phone" 
+              placeholder="(555) 123-4567"
+              class="hh-input"
+            />
+          </div>
+
+          <div class="hh-form-grid">
+            <div class="hh-form-field">
+              <label for="num-members">Number of Members *</label>
+              <input 
+                type="number" 
+                name="contact[num_members]" 
+                id="num-members" 
+                placeholder="e.g., 15"
+                required 
+                min="1"
+                class="hh-input"
+              />
+            </div>
+
+            <div class="hh-form-field">
+              <label for="order-qty">Estimated Order Quantity *</label>
+              <input 
+                type="number" 
+                name="contact[estimated_quantity]" 
+                id="order-qty" 
+                placeholder="e.g., 12"
+                required 
+                min="5"
+                class="hh-input"
+              />
+            </div>
+          </div>
+
+          <div class="hh-form-field">
+            <label for="additional-info">Additional Information</label>
+            <textarea 
+              name="contact[body]" 
+              id="additional-info" 
+              rows="4"
+              placeholder="Tell us about your organization, preferred products, delivery timeline, or any special requirements..."
+              class="hh-input hh-textarea"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="hh-btn hh-btn-primary hh-btn-full">
+            Submit Application
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+          <p class="hh-form-disclaimer">
+            By submitting this form, you agree to be contacted regarding group pricing and orders.
+          </p>
+        {% endform %}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="hh-section">
+    <div class="hh-container">
+      <h2 class="hh-section-title">Frequently Asked Questions</h2>
+
+      <div class="hh-faq-grid">
+        <div class="hh-faq-item">
+          <h3>What is the minimum order quantity for group discounts?</h3>
+          <p>
+            Group discounts start at 5 units (10% off). You can mix and match different products 
+            and finishes to reach the minimum quantity.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>How long does the approval process take?</h3>
+          <p>
+            Most applications are reviewed within 24-48 hours. We'll send you a custom quote 
+            via email with pricing details and ordering instructions.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>Can we split the order among members?</h3>
+          <p>
+            Yes! We can ship to multiple addresses or deliver in bulk to one location. 
+            Payment can be made individually or as a group. We're flexible!
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>Do dealerships get special pricing?</h3>
+          <p>
+            Yes, we offer special wholesale pricing for authorized dealerships and retailers. 
+            Contact us for dealer program details and requirements.
+          </p>
+        </div>
+
+        <div class="hh-faq-item">
+          <h3>Can we get custom branding or packaging?</h3>
+          <p>
+            For orders of 50+ units, we can discuss custom packaging options including club logos. 
+            Contact us with your requirements for pricing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="hh-cta-section">
+    <div class="hh-container">
+      <div class="hh-cta-box">
+        <h2>Ready to Outfit Your Crew?</h2>
+        <p>
+          Questions about group ordering? Our team is here to help.
+        </p>
+        <a href="/pages/contact" class="hh-btn hh-btn-primary">
+          Contact Sales Team
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JavaScript for form handling -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('group-application-form');
+    
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        // Shopify will handle the form submission
+        setTimeout(function() {
+          if (window.location.search.indexOf('contact_posted') > -1) {
+            alert('Application submitted successfully! We will contact you within 24-48 hours with a custom quote.');
+          }
+        }, 100);
+      });
+    }
+  });
+</script>
