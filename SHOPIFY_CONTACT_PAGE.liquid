@@ -1,0 +1,239 @@
+{% comment %}
+  HeelHook Contact Page
+  File: templates/page.contact.liquid or pages/contact
+  
+  This template displays the contact form and information
+{% endcomment %}
+
+<div class="hh-contact-page">
+  <!-- Hero Section -->
+  <section class="hh-contact-hero">
+    <div class="hh-hero-overlay"></div>
+    <div class="hh-container">
+      <div class="hh-hero-content">
+        <div class="hh-badge-hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          We're Here to Help
+        </div>
+        
+        <h1 class="hh-hero-title">
+          GET IN TOUCH<br>
+          <span class="hh-hero-accent">WITH HEELHOOK</span>
+        </h1>
+        
+        <p class="hh-hero-description">
+          Questions about our products? Need help with an order? Want to partner with us? 
+          We're riders just like you, and we're here to help.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Info Cards -->
+  <section class="hh-section">
+    <div class="hh-container">
+      <div class="hh-contact-info-grid">
+        <div class="hh-info-card">
+          <div class="hh-info-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <h3>Email Us</h3>
+          <p>We typically respond within 24 hours</p>
+          <a href="mailto:heelhookusa@gmail.com">heelhookusa@gmail.com</a>
+        </div>
+
+        <div class="hh-info-card">
+          <div class="hh-info-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Location</h3>
+          <p>Proudly designed and manufactured in the USA</p>
+          <span class="hh-usa-badge">🇺🇸 Made in America</span>
+        </div>
+
+        <div class="hh-info-card">
+          <div class="hh-info-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Response Time</h3>
+          <p>Monday - Friday: Within 24 hours</p>
+          <span class="hh-usa-badge">Weekends: Within 48 hours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form & Quick Links -->
+  <section class="hh-section hh-form-section">
+    <div class="hh-container">
+      <div class="hh-contact-grid">
+        <!-- Contact Form -->
+        <div class="hh-form-wrapper">
+          <h2>Send Us a Message</h2>
+          <p class="hh-form-intro">Fill out the form below and we'll get back to you as soon as possible.</p>
+
+          {% form 'contact', id: 'contact-form' %}
+            {% if form.posted_successfully? %}
+              <div class="hh-success-message">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <h3>Message Sent!</h3>
+                <p>Thanks for reaching out! We've received your message and will get back to you within 24 hours.</p>
+              </div>
+            {% else %}
+              <div class="hh-form-fields">
+                <div class="hh-form-field">
+                  <label for="contact-name">Your Name *</label>
+                  <input 
+                    type="text" 
+                    name="contact[name]" 
+                    id="contact-name" 
+                    placeholder="John Doe"
+                    required 
+                    class="hh-input"
+                  />
+                </div>
+
+                <div class="hh-form-field">
+                  <label for="contact-email">Your Email *</label>
+                  <input 
+                    type="email" 
+                    name="contact[email]" 
+                    id="contact-email" 
+                    placeholder="john@example.com"
+                    required 
+                    class="hh-input"
+                  />
+                </div>
+
+                <div class="hh-form-field">
+                  <label for="contact-subject">Subject *</label>
+                  <select name="contact[subject]" id="contact-subject" required class="hh-input hh-select">
+                    <option value="">Select a subject</option>
+                    <option value="Product Inquiry">Product Inquiry</option>
+                    <option value="Order Support">Order Support</option>
+                    <option value="Technical Support">Technical Support</option>
+                    <option value="Veterans Discount">Veterans Discount</option>
+                    <option value="Group Order">Group Order</option>
+                    <option value="Partnership">Partnership Opportunity</option>
+                    <option value="Feedback">Feedback</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="hh-form-field">
+                  <label for="contact-message">Message *</label>
+                  <textarea 
+                    name="contact[body]" 
+                    id="contact-message" 
+                    rows="6"
+                    placeholder="Tell us how we can help you..."
+                    required 
+                    class="hh-input hh-textarea"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="hh-btn hh-btn-primary hh-btn-full">
+                  Send Message
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+
+            {% if form.errors %}
+              <div class="hh-error-message">
+                <p>Please fix the following errors:</p>
+                <ul>
+                  {% for field in form.errors %}
+                    <li>{{ field | capitalize }} {{ form.errors.messages[field] }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endform %}
+        </div>
+
+        <!-- Quick Links -->
+        <div class="hh-sidebar">
+          <div class="hh-quick-answers">
+            <h3>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              Quick Answers
+            </h3>
+            
+            <div class="hh-quick-item">
+              <h4>Product Questions?</h4>
+              <p>Check out our product pages for detailed specifications, installation guides, and FAQs.</p>
+              <a href="/collections/all">View Products →</a>
+            </div>
+
+            <div class="hh-quick-item">
+              <h4>Order Support?</h4>
+              <p>For order status, shipping info, or returns, please email us with your order number.</p>
+              <a href="mailto:heelhookusa@gmail.com">Email Support →</a>
+            </div>
+
+            <div class="hh-quick-item">
+              <h4>Veterans Discount?</h4>
+              <p>Active military and veterans receive 15% off. Apply through our veterans page.</p>
+              <a href="/pages/veterans">Apply Now →</a>
+            </div>
+
+            <div class="hh-quick-item">
+              <h4>Group Orders?</h4>
+              <p>Motorcycle clubs and organizations can get bulk discounts starting at 10% off.</p>
+              <a href="/pages/groups">Learn More →</a>
+            </div>
+          </div>
+
+          <div class="hh-business-inquiry">
+            <h3>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Business Inquiries
+            </h3>
+            <p>
+              Interested in becoming a dealer, distributor, or partnership opportunity? 
+              We'd love to hear from you.
+            </p>
+            <a href="mailto:heelhookusa@gmail.com?subject=Business%20Inquiry" class="hh-btn hh-btn-primary">
+              Contact Sales Team
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="hh-cta-section">
+    <div class="hh-container">
+      <div class="hh-cta-box">
+        <h2>Prefer to Shop Now?</h2>
+        <p>
+          Browse our premium motorcycle accessories and experience the HeelHook difference.
+        </p>
+        <a href="/collections/all" class="hh-btn hh-btn-primary">
+          View All Products
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
